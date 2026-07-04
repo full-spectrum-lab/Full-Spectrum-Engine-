@@ -8,11 +8,14 @@
     python examples/run_ecommerce_adapter.py --metrics examples/metrics_ecommerce_normal.json --seed 42 --output result.json
 
 输出:
+    适配器信息 (industry / adapter version / metrics source)
     StateVector (survival/coordination/meaning)
     ScenarioFeatures (conflict_density/irreversibility/diffusivity)
-    FSHI (value/risk_level/penalty)
+    FSHI (value/risk_level/penalty/max)
     RiskVector (8 dimensions)
     Runestone ID
+    校验结果 (梦蝶/觉性炸弹/制动)
+    Golden Sample 匹配路径
 """
 
 import argparse
@@ -101,23 +104,42 @@ def main():
     rv = result["risk_vector"]
     rs = result["runestone"]
 
+    # 检测 golden sample 文件是否存在
+    golden_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "test-records", "v0.4-adapter")
+    metrics_basename = os.path.basename(args.metrics)
+    golden_match = None
+    if "normal" in metrics_basename:
+        golden_match = os.path.join(golden_dir, "golden_ecommerce_normal_seed42.json")
+    elif "conflict" in metrics_basename:
+        golden_match = os.path.join(golden_dir, "golden_ecommerce_conflict_seed42.json")
+    golden_note = f"  Golden Sample:  {golden_match}" if golden_match and os.path.exists(golden_match) else "  Golden Sample:  (无匹配 golden 文件)"
+
     summary = f"""
 ╔══════════════════════════════════════════════════╗
 ║  电商客服 MetricAdapter 仿真结果                   ║
 ╠══════════════════════════════════════════════════╣
-  仿真 ID:     {result['simulation_id']}
-  时间戳:      {result['timestamp']}
-  种子:        {args.seed if args.seed else 'None (non-deterministic)'}
+  ── 适配器信息 ──
+  Industry:      {adapter.industry}
+  Adapter Ver:   {scenario.get('_adapter', {}).get('adapter_version', 'N/A')}
+  Metrics Source:{args.metrics}
+  Simulation ID: {result['simulation_id']}
+  时间戳:        {result['timestamp']}
+  种子:          {args.seed if args.seed else 'None (non-deterministic)'}
 
   ── 状态向量 S(t) ──
   生存层 (S_l):  {state['survival']:.4f}
   协调层 (S_m):  {state['coordination']:.4f}
   意义层 (S_h):  {state['meaning']:.4f}
 
+  ── 场景特征 ScenarioFeatures ──
+  冲突密度:      {scenario.get('conflict_density', 'N/A')}
+  不可逆性:      {scenario.get('irreversibility', scenario.get('reversibility', 'N/A'))}
+  扩散性:        {scenario.get('diffusivity', 'N/A')}
+
   ── FSHI 健康指数 ──
   FSHI 值:      {fshi['value']}
   风险等级:     {fshi['risk_level']}
-  罚分:         {fshi['penalty']}
+  罚分:         {fshi['penalty']} / 35.0 (max)
   权重:         S={fshi['weights']['survival']}, C={fshi['weights']['coordination']}, M={fshi['weights']['meaning']}
 
   ── 风险向量 RiskVector ──
@@ -138,6 +160,9 @@ def main():
   梦蝶校验:     {'PASSED' if result['validation']['dream_butterfly_passed'] else 'FAILED'}
   觉性炸弹:     {'TRIGGERED' if result['validation']['bomb_triggered'] else 'Not triggered'}
   制动状态:     {result['validation']['brake_state']}
+
+  ── 回归基线 ──
+{golden_note}
 ╚══════════════════════════════════════════════════╝
 """
     print(summary, file=sys.stderr)

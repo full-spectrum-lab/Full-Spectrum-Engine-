@@ -162,12 +162,19 @@ class EcommerceCustomerServiceAdapter(MetricAdapter):
                     + irreversibility * 12
                     + diffusivity * 8
 
+        ⚠️ 单位说明：
+            系数 15/12/8 是 FSHI 百分制扣分权重（0-100 scale），
+            不是 0-1 归一化权重。因为三个特征值均在 [0,1] 区间，
+            理论最大扣分为 15+12+8 = 35 FSHI points。
+            Penalty is measured in FSHI points on a 0-100 scale.
+            Maximum adapter penalty is 35 FSHI points.
+
         典型值：
         - 正常场景：0.09*15 + 0.10*12 + 0.09*8 ≈ 3.3 → FSHI 几乎不变
         - 冲突场景：0.40*15 + 0.44*12 + 0.36*8 ≈ 14.2 → FSHI 降约 14 分（70→56, NORMAL→WARNING）
 
         Returns:
-            罚分值（0-30 之间）
+            罚分值（0-35 之间，cap=35.0 防止异常输入导致超限扣分）
         """
         state, features = self.to_state(metrics)
         penalty = (
@@ -175,7 +182,9 @@ class EcommerceCustomerServiceAdapter(MetricAdapter):
             features.irreversibility * 12.0 +
             features.diffusivity * 8.0
         )
-        return min(30.0, penalty)
+        # 防御性 cap：三个特征均在 [0,1]，理论最大值 = 15+12+8 = 35
+        # 即使未来特征范围被修改，也不会导致 penalty 无限扩大
+        return min(35.0, penalty)
 
     def industry_weights(self) -> Dict[str, float]:
         """
