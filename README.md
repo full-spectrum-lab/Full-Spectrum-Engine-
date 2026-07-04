@@ -1,11 +1,11 @@
 # Full Spectrum Engine
 
-> **v0.4.0-alpha (MetricAdapter)** — 全频谱协议的可运行仿真引擎
+> **v0.5.0-alpha-rc1 (REST API)** — 全频谱协议的可运行仿真引擎
 
 [![License](https://img.shields.io/badge/License-Mulan%20PSL%20v2%20%2F%20Apache%202.0-blue)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10+-green)](https://www.python.org/)
-[![Status](https://img.shields.io/badge/Status-v0.4.0%20Alpha-orange)](#)
-[![Tests](https://img.shields.io/badge/Tests-38%20passed-brightgreen)](#)
+[![Status](https://img.shields.io/badge/Status-v0.5.0%20Alpha%20RC1-orange)](#)
+[![Tests](https://img.shields.io/badge/Tests-68%20passed-brightgreen)](#)
 
 全频谱协议可运行仿真引擎，用于多 Agent 文明动力学模拟、相变检测与治理控制。
 
@@ -24,6 +24,7 @@
 - **Runestone**: Immutable audit token with 8-dimensional RiskVector
 - **Causal Chain Report**: Structured decision audit trail
 - **MetricAdapter (v0.4)**: Industry-specific metric mapping (e-commerce customer service available)
+- **REST API (v0.5)**: Local HTTP API layer (FastAPI), CLI-compatible, no external dependencies
 
 ### Quick Start
 
@@ -40,6 +41,11 @@ python simulate.py --config examples/scenario_refund_conflict.json --seed 42
 
 # Run tests
 python -m pytest tests -v
+
+# Start REST API server (v0.5)
+pip install -e ".[api]"
+python -m src.api.server
+# API docs at http://127.0.0.1:8000/docs
 ```
 
 ### Design Principles
@@ -151,6 +157,7 @@ for p in result.paths:
 | **Bridge** | `src/bridge/` | 符石审计令牌（Runestone）+ 八维语义风险向量（RiskVector） |
 | **Safety** | `src/safety/` | 紧急制动系统 BSRM（FSHI 崩溃检测、生存危机熔断、守庙人多签复位） |
 | **Adapters** | `src/adapters/` | 行业指标适配器 MetricAdapter（v0.4：电商客服 CASE005） |
+| **API** | `src/api/` | REST API 薄封装层（v0.5：FastAPI，4 个端点，本地优先） |
 | **Report** | `src/report_generator.py` | 因果链报告生成器（ESS 决策上下文、灵魂账户、频率干预方案） |
 
 ### 核心概念
@@ -209,7 +216,7 @@ ls test-records/2026-07-04-v0.3-candidate/
 - [x] v0.3.1-alpha — 确定性仿真：`--seed` + golden sample + determinism test
 - [x] Schema 文档 — scenario-input / simulation-output / risk-vector / runestone
 - [x] v0.4.0-alpha — MetricAdapter + 电商客服适配器（CASE005）+ penalty + golden sample + MiniHub 两轮测试通过
-- [ ] v0.5 — REST API（薄封装，FastAPI/Flask）
+- [ ] v0.5.0-alpha — REST API（薄封装，FastAPI）— rc1 实现，待 MiniHub 测试
 - [ ] v0.6 — SQLite 持久化 + 审计库
 - [ ] v0.7 — 行业 CASE 包（6 个行业）
 - [ ] v1.0-beta — 可公开推荐试用版
@@ -246,6 +253,55 @@ metrics = {
 scenario = adapter.to_scenario(metrics, simulation_id="CASE005_DEMO")
 result = run_simulation(scenario, seed=42)
 ```
+
+### REST API（v0.5-alpha）
+
+v0.5 在 CLI 之上提供本地 HTTP API 薄封装，不修改引擎核心。
+
+```bash
+# 安装 API 依赖
+pip install -e ".[api]"
+
+# 启动服务（默认 127.0.0.1:8000）
+python -m src.api.server
+
+# API 文档
+# http://127.0.0.1:8000/docs
+```
+
+4 个端点：
+
+```bash
+# 1. 健康检查
+curl http://127.0.0.1:8000/api/v1/health
+
+# 2. 仿真评估 — 直接模式
+curl -X POST http://127.0.0.1:8000/api/v1/evaluate \
+  -H "Content-Type: application/json" \
+  -d '{"scenario": <scenario.json content>, "seed": 42}'
+
+# 3. 仿真评估 — 适配器模式
+curl -X POST http://127.0.0.1:8000/api/v1/evaluate \
+  -H "Content-Type: application/json" \
+  -d '{"industry": "ecommerce_customer_service", "metrics": {...}, "seed": 42}'
+
+# 4. 符石生成
+curl -X POST http://127.0.0.1:8000/api/v1/runestone \
+  -H "Content-Type: application/json" \
+  -d '{"decision": "W3", "reason": {"enterprise_id": "test", "rule_version": "v0.3"}, "risk_vector": {...}, "seed": 42}'
+
+# 5. 决策查询
+curl http://127.0.0.1:8000/api/v1/decisions/{decision_id}
+```
+
+**已知限制 (Known Limitations)：**
+- 存储模式: volatile-memory（服务重启后所有记录丢失）
+- 不做认证授权
+- 不做持久化
+- 不做生产级部署
+- 默认绑定 127.0.0.1（非本地绑定时会打印警告）
+
+更多示例见 [examples/api_curl_examples.sh](examples/api_curl_examples.sh)。
 
 ## 许可证
 
