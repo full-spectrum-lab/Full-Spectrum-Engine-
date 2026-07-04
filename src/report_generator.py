@@ -6,6 +6,7 @@
 
 import json
 import time
+import hashlib
 from typing import Dict, List, Any, Optional
 from dataclasses import dataclass
 
@@ -46,13 +47,26 @@ class ReportGenerator:
         selected_option: str,
         judgment_basis: List[str],
         system_state: str,
-        spectrum_priority: str
+        spectrum_priority: str,
+        timestamp: Optional[str] = None,
+        causal_chain_id: Optional[str] = None
     ) -> Dict:
         """生成完整因果链报告"""
+        timestamp = timestamp or time.strftime("%Y-%m-%dT%H:%M:%SZ")
+        if causal_chain_id is None:
+            state_payload = json.dumps({
+                "survival": state.survival,
+                "coordination": state.coordination,
+                "meaning": state.meaning,
+                "selected_option": selected_option,
+                "system_state": system_state,
+            }, sort_keys=True)
+            state_digest = hashlib.sha256(state_payload.encode("utf-8")).hexdigest()[:8]
+            causal_chain_id = f"CC-{time.strftime('%Y%m%d')}-{state_digest}"
         
         causal_chain = {
-            "causal_chain_id": f"CC-{time.strftime('%Y%m%d')}-{hash(repr(state)) % 10000:04d}",
-            "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "causal_chain_id": causal_chain_id,
+            "timestamp": timestamp,
             "version": self.version,
             
             "system_state": {

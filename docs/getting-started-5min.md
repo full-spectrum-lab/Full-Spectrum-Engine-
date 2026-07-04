@@ -41,6 +41,24 @@ python simulate.py --config examples/scenario_refund_conflict.json
 
 ---
 
+## 3.1 生成可复现输出
+
+如果你希望每次运行得到完全一致的输出，可以指定随机种子：
+
+```bash
+python simulate.py --config examples/scenario_refund_conflict.json --seed 42
+```
+
+`--seed` 会固定 ESS 推演随机路径、符石 ID、符石时间戳与因果链 ID。这样生成的结果可以作为 golden sample，用于 CI 或版本升级前后的回归比较。
+
+如需指定展示时间戳，可额外传入：
+
+```bash
+python simulate.py --config examples/scenario_refund_conflict.json --seed 42 --fixed-time 2026-07-04T00:00:00Z
+```
+
+---
+
 ## 4. 把结果写入文件
 
 ```bash
@@ -68,13 +86,14 @@ python simulate.py --config examples/scenario_knowledge_conflict.json
 ## 6. 运行单元测试
 
 ```bash
-python -m pytest tests/test_bomb.py -v
+python -m pytest tests -v
 ```
 
 如果你不想使用 pytest，也可以运行 Python 内置 unittest：
 
 ```bash
 python -m unittest tests.test_bomb -v
+python -m unittest tests.test_simulate_determinism -v
 ```
 
 ---
@@ -141,4 +160,3 @@ v0.3 alpha / experimental engine
 - 已被企业大规模部署的系统；
 - 法律、监管或合规裁决工具；
 - 能直接替代人类决策的自动裁决系统。
-

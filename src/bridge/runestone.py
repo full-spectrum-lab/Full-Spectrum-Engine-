@@ -83,12 +83,14 @@ class Runestone:
         parent: Optional[str] = None,
         agents: List[str] = None,
         ess_data: Dict = None,
-        causal_chain: Dict = None
+        causal_chain: Dict = None,
+        runestone_id: Optional[str] = None,
+        timestamp: Optional[float] = None
     ) -> "Runestone":
         """创建新的符石"""
         return cls(
-            runestone_id=f"RS_{uuid.uuid4().hex[:16]}",
-            timestamp=time.time(),
+            runestone_id=runestone_id or f"RS_{uuid.uuid4().hex[:16]}",
+            timestamp=time.time() if timestamp is None else timestamp,
             decision=decision,
             reason=reason,
             risk_vector=risk_vector,

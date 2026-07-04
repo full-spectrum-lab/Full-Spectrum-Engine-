@@ -42,11 +42,15 @@ pip install -r requirements.txt
 # 通过场景配置文件运行
 python simulate.py --config examples/scenario_refund_conflict.json
 
+# 生成可复现输出，用于 golden sample / CI
+python simulate.py --config examples/scenario_refund_conflict.json --seed 42
+
 # 直接运行单元测试
-python -m pytest tests/test_bomb.py -v
+python -m pytest tests -v
 
 # 如果不想安装 pytest，也可以使用 Python 内置 unittest
 python -m unittest tests.test_bomb -v
+python -m unittest tests.test_simulate_determinism -v
 
 # 运行实验脚本（A-H）
 python experiments/experiment_A_baseline.py
@@ -125,7 +129,10 @@ for p in result.paths:
 
 ```bash
 # 单元测试
-python -m pytest tests/test_bomb.py -v
+python -m pytest tests -v
+
+# 可复现性测试
+python -m unittest tests.test_simulate_determinism -v
 
 # 测试记录
 ls test-records/2026-07-04-v0.3-candidate/

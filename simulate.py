@@ -11,10 +11,14 @@ Full Spectrum Engine — 仿真入口脚本
 """
 
 import argparse
+import hashlib
 import json
 import sys
 import os
 import time
+from typing import Optional
+
+import numpy as np
 
 # 确保能导入 src 包
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -30,14 +34,26 @@ from src.safety.emergency import EmergencyBrakeEngine
 from src.report_generator import ReportGenerator
 
 
+DETERMINISTIC_TIMESTAMP = "2026-07-04T00:00:00Z"
+DETERMINISTIC_UNIX_TS = 1783123200.0
+
+
 def load_scenario(config_path: str) -> dict:
     """加载场景配置文件"""
     with open(config_path, "r", encoding="utf-8") as f:
         return json.load(f)
 
 
-def run_simulation(scenario: dict) -> dict:
+def _stable_id(prefix: str, payload: dict, length: int = 16) -> str:
+    """基于结构化 payload 生成稳定 ID，用于 golden sample。"""
+    encoded = json.dumps(payload, ensure_ascii=False, sort_keys=True).encode("utf-8")
+    return f"{prefix}_{hashlib.sha256(encoded).hexdigest()[:length]}"
+
+
+def run_simulation(scenario: dict, seed: Optional[int] = None, fixed_time: Optional[str] = None) -> dict:
     """执行完整仿真流程"""
+    if seed is not None:
+        np.random.seed(seed)
 
     sim_id = scenario.get("simulation_id", f"SIM-{int(time.time())}")
     initial = scenario.get("initial_state", {"survival": 0.7, "coordination": 0.6, "meaning": 0.5})
@@ -46,6 +62,15 @@ def run_simulation(scenario: dict) -> dict:
     sensitivity = scenario.get("sensitivity_level", "medium")
     enterprise_id = scenario.get("enterprise_id", "default")
     rule_version = scenario.get("rule_version", "v0.3")
+    output_timestamp = (
+        fixed_time
+        or scenario.get("timestamp")
+        or (DETERMINISTIC_TIMESTAMP if seed is not None else time.strftime("%Y-%m-%dT%H:%M:%SZ"))
+    )
+    runestone_timestamp = scenario.get(
+        "timestamp_unix",
+        (DETERMINISTIC_UNIX_TS + float(seed) if seed is not None else time.time())
+    )
 
     # 1. 初始化文明状态
     S = CivilizationState(
@@ -127,6 +152,24 @@ def run_simulation(scenario: dict) -> dict:
 
     # 10. 生成符石
     reason_field = ReasonField(enterprise_id=enterprise_id, rule_version=rule_version)
+    runestone_id = None
+    causal_chain_id = None
+    if seed is not None:
+        deterministic_payload = {
+            "seed": seed,
+            "simulation_id": sim_id,
+            "selected_option": ess_result.selected_option,
+            "reason": str(reason_field),
+            "risk_vector": risk_vector.to_dict(),
+            "ess": {
+                "horizon": ess_result.horizon,
+                "num_paths": len(ess_result.paths),
+                "selected_pain": ess_result.paths[0].total_pain if ess_result.paths else 0.0,
+            },
+        }
+        runestone_id = _stable_id("RS", deterministic_payload)
+        causal_chain_id = _stable_id("CC", {**deterministic_payload, "timestamp": output_timestamp})
+
     runestone = Runestone.create(
         decision=ess_result.selected_option,
         reason=str(reason_field),
@@ -137,6 +180,8 @@ def run_simulation(scenario: dict) -> dict:
             "num_paths": len(ess_result.paths),
             "selected_pain": ess_result.paths[0].total_pain if ess_result.paths else 0.0,
         },
+        runestone_id=runestone_id,
+        timestamp=runestone_timestamp,
     )
 
     # 11. 生成因果链报告
@@ -159,12 +204,14 @@ def run_simulation(scenario: dict) -> dict:
         ],
         system_state=risk_level,
         spectrum_priority="survival" if S_new.survival < 0.4 else ("coordination" if S_new.coordination > 0.7 else "meaning"),
+        timestamp=output_timestamp,
+        causal_chain_id=causal_chain_id,
     )
 
     # 12. 组装输出
     output = {
         "simulation_id": sim_id,
-        "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "timestamp": output_timestamp,
         "input_query": input_query,
         "sensitivity_level": sensitivity,
         "initial_state": {"survival": S.survival, "coordination": S.coordination, "meaning": S.meaning},
@@ -212,6 +259,7 @@ def main():
 示例:
   python simulate.py --config examples/scenario_refund_conflict.json
   python simulate.py --config examples/scenario_refund_conflict.json --output result.json
+  python simulate.py --config examples/scenario_refund_conflict.json --seed 42
         """,
     )
     parser.add_argument(
@@ -223,6 +271,17 @@ def main():
         "--output", "-o",
         default=None,
         help="输出文件路径 (不指定则打印到 stdout)",
+    )
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=None,
+        help="固定随机种子，用于生成可复现 golden sample",
+    )
+    parser.add_argument(
+        "--fixed-time",
+        default=None,
+        help="固定输出时间戳，例如 2026-07-04T00:00:00Z；默认在 --seed 时使用稳定时间",
     )
     args = parser.parse_args()
 
@@ -237,7 +296,7 @@ def main():
         sys.exit(1)
 
     # 运行仿真
-    result = run_simulation(scenario)
+    result = run_simulation(scenario, seed=args.seed, fixed_time=args.fixed_time)
 
     # 输出结果
     output_json = json.dumps(result, ensure_ascii=False, indent=2)

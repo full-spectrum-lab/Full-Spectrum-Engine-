@@ -18,6 +18,16 @@ test-records/2026-07-04-v0.3-candidate/
 - 单元测试输出；
 - 实验 A-H 输出；
 - CLI 样例输出。
+- 固定随机种子的 golden sample。
+
+其中：
+
+```text
+golden_refund_seed42.json
+golden_knowledge_seed42.json
+```
+
+是通过 `--seed 42` 生成的可复现输出，用于检查后续版本是否破坏主输出结构。
 
 ---
 
@@ -52,6 +62,8 @@ python experiments/experiment_G_threshold.py
 python experiments/experiment_H_stress.py
 python simulate.py --config examples/scenario_refund_conflict.json --output test-records/2026-07-04-v0.3-candidate/simulate_refund_conflict.json
 python simulate.py --config examples/scenario_knowledge_conflict.json --output test-records/2026-07-04-v0.3-candidate/simulate_knowledge_conflict.json
+python simulate.py --config examples/scenario_refund_conflict.json --seed 42 --output test-records/2026-07-04-v0.3-candidate/golden_refund_seed42.json
+python simulate.py --config examples/scenario_knowledge_conflict.json --seed 42 --output test-records/2026-07-04-v0.3-candidate/golden_knowledge_seed42.json
 ```
 
 ---
@@ -67,4 +79,3 @@ python simulate.py --config examples/scenario_knowledge_conflict.json --output t
 - release 附件。
 
 当前保留完整输出，是为了早期协作和断联接力。
-
