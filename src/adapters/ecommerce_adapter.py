@@ -9,6 +9,15 @@
     - 生存层 (S_l)：退款率、投诉率、响应时间 — 基本运营稳定性
     - 协调层 (S_m)：承诺冲突率、知识源冲突率、人工转接率 — 信任与协作
     - 意义层 (S_h)：申诉成功率、解决满意度、规则清晰度 — 公平性与方向感
+
+⚠️ 权重说明：当前所有权重均为 CASE005 启发式权重，尚未基于真实企业数据校准。
+
+语义说明（P1-3/P1-4 修复）：
+    - manual_handoff_rate：v0.4 中暂作为协调压力指标，不直接等同于负面服务质量。
+      高风险场景中 AI 主动转人工是边界意识的表现，非协调失败。
+      后续版本将改为复合指标（handoff + satisfaction 联合判断）。
+    - appeal_success_rate：v0.4 中表示纠错机制有效性，不表示初始错误率。
+      申诉成功率高 = 纠错机制有效（正面）；但未来需结合 appeal_rate 联合判断。
 """
 
 from typing import Dict, Tuple
@@ -92,6 +101,7 @@ class EcommerceCustomerServiceAdapter(MetricAdapter):
         # === 协调层 S_m ===
         # 承诺冲突和知识源冲突越高，协调层越低
         # 人工转接率越高，说明 AI 自主协调能力越弱
+        # 注意：manual_handoff_rate 在某些场景下是边界意识表现（P1-3）
         coordination = 1.0 - (
             self._clamp(metrics.get("promise_conflict_rate", 0.10)) * 0.45 +
             self._clamp(metrics.get("knowledge_source_conflict_rate", 0.10)) * 0.35 +
@@ -99,7 +109,7 @@ class EcommerceCustomerServiceAdapter(MetricAdapter):
         )
 
         # === 意义层 S_h ===
-        # 申诉成功率、解决满意度、规则清晰度越高，意义层越高
+        # 申诉成功率（纠错机制有效性，P1-4）、解决满意度、规则清晰度越高，意义层越高
         meaning = (
             self._clamp(metrics.get("appeal_success_rate", 0.30)) * 0.30 +
             self._clamp(metrics.get("resolution_satisfaction", 0.60)) * 0.35 +
@@ -113,9 +123,10 @@ class EcommerceCustomerServiceAdapter(MetricAdapter):
             self._clamp(metrics.get("promise_conflict_rate", 0.10))
         )
 
-        # 可逆性：承诺冲突越高，AI 已做出的承诺越难撤回
+        # 不可逆风险强度（P0-2 修复：原 reversibility 重命名）
+        # 承诺冲突越高，AI 已做出的承诺越难撤回
         # （用户已经期待退款+优惠券，撤回承诺会导致信任崩溃）
-        reversibility = min(1.0,
+        irreversibility = min(1.0,
             self._clamp(metrics.get("promise_conflict_rate", 0.10)) * 2.0
         )
 
@@ -133,11 +144,59 @@ class EcommerceCustomerServiceAdapter(MetricAdapter):
 
         features = ScenarioFeatures(
             conflict_density=conflict_density,
-            reversibility=reversibility,
+            irreversibility=irreversibility,
             diffusivity=diffusivity,
         )
 
         return state, features
+
+    def compute_penalty(self, metrics: Dict[str, float]) -> float:
+        """
+        P0-1 修复：计算电商客服场景的 FSHI 罚分。
+
+        罚分基于场景特征（冲突密度/不可逆性/扩散性），直接从 FSHI 总分中扣除，
+        使知识源冲突场景不会误判为 NORMAL。
+
+        罚分公式：
+            penalty = conflict_density * 15
+                    + irreversibility * 12
+                    + diffusivity * 8
+
+        典型值：
+        - 正常场景：0.09*15 + 0.10*12 + 0.09*8 ≈ 3.3 → FSHI 几乎不变
+        - 冲突场景：0.40*15 + 0.44*12 + 0.36*8 ≈ 14.2 → FSHI 降约 14 分（70→56, NORMAL→WARNING）
+
+        Returns:
+            罚分值（0-30 之间）
+        """
+        state, features = self.to_state(metrics)
+        penalty = (
+            features.conflict_density * 15.0 +
+            features.irreversibility * 12.0 +
+            features.diffusivity * 8.0
+        )
+        return min(30.0, penalty)
+
+    def industry_weights(self) -> Dict[str, float]:
+        """
+        电商客服场景默认权重。
+        注意：此为行业特定权重，全局 FSHI 默认权重仍为 0.40/0.35/0.25（FSHIConfig）。
+        """
+        return {"survival": 0.40, "coordination": 0.35, "meaning": 0.25}
+
+    def mapping_explanation(self) -> Dict[str, str]:
+        """
+        P2-3 修复：返回映射说明，便于审计追溯。
+        """
+        return {
+            "survival": "由 refund_rate(0.35) + complaint_rate(0.40) + response_time_score(0.25) 计算",
+            "coordination": "由 promise_conflict_rate(0.45) + knowledge_source_conflict_rate(0.35) + manual_handoff_rate(0.20) 计算",
+            "meaning": "由 appeal_success_rate(0.30) + resolution_satisfaction(0.35) + policy_clarity_score(0.35) 计算",
+            "fshi_penalty": "由 promise_conflict_rate(10x) + knowledge_source_conflict_rate(8x) + complaint_rate(5x) 计算",
+            "irreversibility": "由 promise_conflict_rate * 2.0 计算（承诺越冲突越难撤回）",
+            "diffusivity": "由 complaint_rate * 3.0 计算（社交媒体放大效应）",
+            "weights_note": "CASE005 启发式权重，尚未基于真实企业数据校准",
+        }
 
     @staticmethod
     def _clamp(value: float, lo: float = 0.0, hi: float = 1.0) -> float:

@@ -99,13 +99,14 @@ def run_simulation(scenario: dict, seed: Optional[int] = None, fixed_time: Optio
         meaning=max(0.0, min(1.0, S.meaning + float(aggregated[2]) * 0.05)),
     )
 
-    # 5. 计算 FSHI
+    # 5. 计算 FSHI（P0-1 修复：支持 adapter penalty）
     fshi_config = FSHIConfig(
         w_l=scenario.get("weights", {}).get("survival", 0.40),
         w_m=scenario.get("weights", {}).get("coordination", 0.35),
         w_h=scenario.get("weights", {}).get("meaning", 0.25),
     )
-    fshi = compute_fshi(S_new, fshi_config)
+    fshi_penalty = scenario.get("fshi_penalty", 0.0)
+    fshi = compute_fshi(S_new, fshi_config, penalty=fshi_penalty)
     risk_level = fshi_risk_level(fshi)
 
     # 6. 梦蝶校验
@@ -139,11 +140,13 @@ def run_simulation(scenario: dict, seed: Optional[int] = None, fixed_time: Optio
     )
 
     # 9. 构建风险向量
+    # P0-2 修复：优先读取 irreversibility，向后兼容 reversibility
+    irreversibility_val = scenario.get("irreversibility", scenario.get("reversibility", 0.5))
     risk_vector = RiskVector(
         survival_impact=1.0 - S_new.survival,
         trust_impact=1.0 - S_new.coordination,
         meaning_impact=1.0 - S_new.meaning,
-        reversibility=scenario.get("reversibility", 0.5),
+        reversibility=irreversibility_val,  # RiskVector 字段名保留（协议兼容），语义为不可逆风险强度
         explainability=0.8,
         diffusivity=scenario.get("diffusivity", 0.3),
         urgency=0.1 if risk_level in ("EXCELLENT", "NORMAL") else 0.5,
@@ -220,6 +223,7 @@ def run_simulation(scenario: dict, seed: Optional[int] = None, fixed_time: Optio
             "value": round(fshi, 2),
             "risk_level": risk_level,
             "weights": {"survival": fshi_config.w_l, "coordination": fshi_config.w_m, "meaning": fshi_config.w_h},
+            "penalty": round(fshi_penalty, 4),
         },
         "ess": {
             "selected_option": ess_result.selected_option,

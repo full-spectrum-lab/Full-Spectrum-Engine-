@@ -16,11 +16,18 @@ from ..core.state import CivilizationState
 
 @dataclass
 class RiskVector:
-    """八维语义风险向量"""
+    """
+    八维语义风险向量。
+
+    ⚠️ 字段语义说明（P0-2 修复）：
+    - reversibility: 表示「不可逆风险强度」，值越高 = 决策后果越难撤销/越不可逆。
+      该字段名保留以兼容协议规范（full-spectrum-ethics），但语义为 irreversibility。
+      后续协议版本可能重命名为 rollback_difficulty。
+    """
     survival_impact: float
     trust_impact: float
     meaning_impact: float
-    reversibility: float
+    reversibility: float  # 语义为 irreversibility：值越高 = 越不可逆
     explainability: float
     diffusivity: float
     urgency: float
