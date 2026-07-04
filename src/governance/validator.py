@@ -7,6 +7,7 @@ L1 边界自知 · L3 成住坏空 · L4 能所纯度 · L5 觉性炸弹
 from dataclasses import dataclass
 from typing import Tuple, Optional, Dict, Any
 import time
+import numpy as np
 
 from ..core.state import CivilizationState, project_to_feasible
 

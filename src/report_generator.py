@@ -51,7 +51,7 @@ class ReportGenerator:
         """生成完整因果链报告"""
         
         causal_chain = {
-            "causal_chain_id": f"CC-{time.strftime('%Y%m%d')}-{hash(state) % 10000:04d}",
+            "causal_chain_id": f"CC-{time.strftime('%Y%m%d')}-{hash(repr(state)) % 10000:04d}",
             "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ"),
             "version": self.version,
             

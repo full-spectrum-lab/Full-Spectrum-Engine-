@@ -6,6 +6,7 @@ AI/人类/监管/企业 四类治理主体的策略聚合
 
 from abc import ABC, abstractmethod
 from typing import List, Dict, Any, Optional
+import time
 import numpy as np
 
 from ..core.state import CivilizationState
