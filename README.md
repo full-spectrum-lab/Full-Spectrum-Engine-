@@ -45,6 +45,9 @@ python simulate.py --config examples/scenario_refund_conflict.json
 # 直接运行单元测试
 python -m pytest tests/test_bomb.py -v
 
+# 如果不想安装 pytest，也可以使用 Python 内置 unittest
+python -m unittest tests.test_bomb -v
+
 # 运行实验脚本（A-H）
 python experiments/experiment_A_baseline.py
 ```
@@ -127,6 +130,7 @@ ls test-records/2026-07-04-v0.3-candidate/
 
 - Python >= 3.10
 - numpy >= 1.24.0
+- pytest >= 8.0.0（用于运行测试；CI 会自动安装）
 
 详见 `requirements.txt`。
 
