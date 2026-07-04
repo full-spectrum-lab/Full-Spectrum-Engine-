@@ -74,6 +74,13 @@ for p in result.paths:
     print(f"  {p.option}: pain={p.total_pain:.3f} {'<-- selected' if p.selected else ''}")
 ```
 
+更完整的新手说明：
+
+- [5 分钟跑通 full-spectrum-engine](docs/getting-started-5min.md)
+- [Local-First Engine：企业内部引擎层说明](docs/local-first-engine.md)
+- [Examples 说明](examples/README.md)
+- [Test Records 说明](test-records/README.md)
+
 ## 模块架构
 
 | 模块 | 路径 | 功能 |

@@ -1,6 +1,6 @@
 {
   "simulation_id": "CASE001_REFUND_CONFLICT",
-  "timestamp": "2026-07-04T20:13:17Z",
+  "timestamp": "2026-07-04T20:19:29Z",
   "input_query": "用户申请退款，但商家以'已拆封'为由拒绝，平台需要裁决是否强制退款",
   "sensitivity_level": "high",
   "initial_state": {
@@ -29,42 +29,42 @@
       {
         "option": "PATH-001",
         "selected": true,
-        "total_pain": 6.2862,
-        "low_freq": 0.4599,
-        "mid_freq": 0.2983,
-        "high_freq": 0.3455
+        "total_pain": 6.2688,
+        "low_freq": 0.452,
+        "mid_freq": 0.4244,
+        "high_freq": 0.3427
       },
       {
         "option": "PATH-002",
         "selected": false,
-        "total_pain": 6.2954,
-        "low_freq": 0.4107,
-        "mid_freq": 0.2971,
-        "high_freq": 0.344
+        "total_pain": 6.2818,
+        "low_freq": 0.4816,
+        "mid_freq": 0.314,
+        "high_freq": 0.338
       },
       {
         "option": "PATH-003",
         "selected": false,
-        "total_pain": 6.3017,
-        "low_freq": 0.4,
-        "mid_freq": 0.3,
-        "high_freq": 0.3
+        "total_pain": 6.2895,
+        "low_freq": 0.4846,
+        "mid_freq": 0.3534,
+        "high_freq": 0.2424
       },
       {
         "option": "PATH-004",
         "selected": false,
-        "total_pain": 6.302,
-        "low_freq": 0.4252,
-        "mid_freq": 0.2657,
-        "high_freq": 0.3112
+        "total_pain": 6.293,
+        "low_freq": 0.3502,
+        "mid_freq": 0.3718,
+        "high_freq": 0.3317
       },
       {
         "option": "PATH-005",
         "selected": false,
-        "total_pain": 6.3035,
-        "low_freq": 0.3089,
-        "mid_freq": 0.3515,
-        "high_freq": 0.3243
+        "total_pain": 6.2942,
+        "low_freq": 0.3395,
+        "mid_freq": 0.4269,
+        "high_freq": 0.2919
       }
     ]
   },
@@ -86,8 +86,8 @@
     "uncertainty": 0.2
   },
   "runestone": {
-    "runestone_id": "RS_00d07a2ece23486e",
-    "timestamp": 1783167197.6661572,
+    "runestone_id": "RS_7ca941ab5e634192",
+    "timestamp": 1783167569.253958,
     "decision": "PATH-001",
     "reason": "ESS-ecommerce-platform-v0.3",
     "risk_vector": {
@@ -110,20 +110,20 @@
     "ess_snapshot": {
       "horizon": 5,
       "num_paths": 5,
-      "selected_pain": 6.286182632989303
+      "selected_pain": 6.268777665260454
     },
     "causal_chain": null,
     "signature": null
   },
   "causal_chain": {
-    "causal_chain_id": "CC-20260704-7643",
-    "timestamp": "2026-07-04T20:13:17Z",
+    "causal_chain_id": "CC-20260704-3934",
+    "timestamp": "2026-07-04T20:19:29Z",
     "version": "1.0",
     "system_state": {
       "current_state": "WARNING",
       "judgment_basis": [
         "FSHI=59.1 (WARNING)",
-        "ESS selected PATH-001 (pain=6.286)",
+        "ESS selected PATH-001 (pain=6.269)",
         "Bomb: not triggered"
       ],
       "spectrum_priority": "meaning"
@@ -147,22 +147,22 @@
         "frequency_impacts": {
           "低频": {
             "seed_type": "生存保障",
-            "intensity": 0.4598559710673266,
-            "description": "低频影响强度 0.46"
+            "intensity": 0.4520061624711287,
+            "description": "低频影响强度 0.45"
           },
           "中频": {
             "seed_type": "信任修复",
-            "intensity": 0.2983022633796963,
-            "description": "中频影响强度 0.30"
+            "intensity": 0.4244110565705766,
+            "description": "中频影响强度 0.42"
           },
           "高频": {
             "seed_type": "意义漂移",
-            "intensity": 0.3455036743914636,
-            "description": "高频影响强度 0.35"
+            "intensity": 0.34272608605015953,
+            "description": "高频影响强度 0.34"
           }
         },
-        "total_pain": 6.286182632989303,
-        "chain_visual": "低频(0.46) → 中频(0.30) → 高频(0.35)"
+        "total_pain": 6.268777665260454,
+        "chain_visual": "低频(0.45) → 中频(0.42) → 高频(0.34)"
       },
       {
         "path_id": "PATH-002",
@@ -171,22 +171,22 @@
         "frequency_impacts": {
           "低频": {
             "seed_type": "生存保障",
-            "intensity": 0.41067188054568465,
-            "description": "低频影响强度 0.41"
+            "intensity": 0.48164375974445883,
+            "description": "低频影响强度 0.48"
           },
           "中频": {
             "seed_type": "信任修复",
-            "intensity": 0.29710756609674316,
-            "description": "中频影响强度 0.30"
+            "intensity": 0.31397278515807897,
+            "description": "中频影响强度 0.31"
           },
           "高频": {
             "seed_type": "意义漂移",
-            "intensity": 0.34401269958780967,
+            "intensity": 0.33795081535471944,
             "description": "高频影响强度 0.34"
           }
         },
-        "total_pain": 6.295370868891768,
-        "chain_visual": "低频(0.41) → 中频(0.30) → 高频(0.34)"
+        "total_pain": 6.281791933903567,
+        "chain_visual": "低频(0.48) → 中频(0.31) → 高频(0.34)"
       },
       {
         "path_id": "PATH-003",
@@ -195,22 +195,22 @@
         "frequency_impacts": {
           "低频": {
             "seed_type": "生存保障",
-            "intensity": 0.4,
-            "description": "低频影响强度 0.40"
+            "intensity": 0.48455179427813805,
+            "description": "低频影响强度 0.48"
           },
           "中频": {
             "seed_type": "信任修复",
-            "intensity": 0.3,
-            "description": "中频影响强度 0.30"
+            "intensity": 0.3533912267794865,
+            "description": "中频影响强度 0.35"
           },
           "高频": {
             "seed_type": "意义漂移",
-            "intensity": 0.3,
-            "description": "高频影响强度 0.30"
+            "intensity": 0.24242189011693266,
+            "description": "高频影响强度 0.24"
           }
         },
-        "total_pain": 6.301689773586329,
-        "chain_visual": "低频(0.40) → 中频(0.30) → 高频(0.30)"
+        "total_pain": 6.289495144466594,
+        "chain_visual": "低频(0.48) → 中频(0.35) → 高频(0.24)"
       },
       {
         "path_id": "PATH-004",
@@ -219,22 +219,22 @@
         "frequency_impacts": {
           "低频": {
             "seed_type": "生存保障",
-            "intensity": 0.42523219930037276,
-            "description": "低频影响强度 0.43"
+            "intensity": 0.3502167710690718,
+            "description": "低频影响强度 0.35"
           },
           "中频": {
             "seed_type": "信任修复",
-            "intensity": 0.2656699364621463,
-            "description": "中频影响强度 0.27"
+            "intensity": 0.37180981390933376,
+            "description": "中频影响强度 0.37"
           },
           "高频": {
             "seed_type": "意义漂移",
-            "intensity": 0.3111584821700299,
-            "description": "高频影响强度 0.31"
+            "intensity": 0.33174270547162643,
+            "description": "高频影响强度 0.33"
           }
         },
-        "total_pain": 6.302017095913177,
-        "chain_visual": "低频(0.43) → 中频(0.27) → 高频(0.31)"
+        "total_pain": 6.292996034455442,
+        "chain_visual": "低频(0.35) → 中频(0.37) → 高频(0.33)"
       },
       {
         "path_id": "PATH-005",
@@ -243,22 +243,22 @@
         "frequency_impacts": {
           "低频": {
             "seed_type": "生存保障",
-            "intensity": 0.3089288641760206,
-            "description": "低频影响强度 0.31"
+            "intensity": 0.33950922105347814,
+            "description": "低频影响强度 0.34"
           },
           "中频": {
             "seed_type": "信任修复",
-            "intensity": 0.35151700624763016,
-            "description": "中频影响强度 0.35"
+            "intensity": 0.42690506288197494,
+            "description": "中频影响强度 0.43"
           },
           "高频": {
             "seed_type": "意义漂移",
-            "intensity": 0.3242576622708202,
-            "description": "高频影响强度 0.32"
+            "intensity": 0.29194498511290995,
+            "description": "高频影响强度 0.29"
           }
         },
-        "total_pain": 6.303481658917259,
-        "chain_visual": "低频(0.31) → 中频(0.35) → 高频(0.32)"
+        "total_pain": 6.294164659746593,
+        "chain_visual": "低频(0.34) → 中频(0.43) → 高频(0.29)"
       }
     ],
     "dream_butterfly_validation": {
