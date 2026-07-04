@@ -290,6 +290,46 @@ class TestEcommerceAdapter(unittest.TestCase):
         self.assertIn("coordination", explanation)
         self.assertIn("meaning", explanation)
 
+    # === MH-BUG-v0.4-001: mapping_explanation 审计一致性 ===
+
+    def test_mapping_explanation_penalty_matches_compute_penalty(self):
+        """MH-BUG-v0.4-001: fshi_penalty 说明与 compute_penalty() 实际公式一致"""
+        explanation = self.adapter.mapping_explanation()
+        self.assertIn("fshi_penalty", explanation)
+        penalty_text = explanation["fshi_penalty"]
+
+        # 必须包含真实公式的关键要素
+        self.assertIn("conflict_density", penalty_text)
+        self.assertIn("irreversibility", penalty_text)
+        self.assertIn("diffusivity", penalty_text)
+        self.assertIn("15", penalty_text)
+        self.assertIn("12", penalty_text)
+        self.assertIn("8", penalty_text)
+        self.assertIn("35", penalty_text)  # cap
+
+        # 必须说明单位
+        self.assertIn("FSHI", penalty_text)
+
+        # 必须说明场景特征来源
+        self.assertIn("knowledge_source_conflict_rate", penalty_text)
+        self.assertIn("promise_conflict_rate", penalty_text)
+        self.assertIn("complaint_rate", penalty_text)
+
+    def test_mapping_explanation_no_old_formula(self):
+        """MH-BUG-v0.4-001: fshi_penalty 不再包含旧的 10x/8x/5x 表述"""
+        explanation = self.adapter.mapping_explanation()
+        penalty_text = explanation["fshi_penalty"]
+
+        # 旧公式特征：直接用业务指标名 + 倍数
+        self.assertNotIn("10x", penalty_text)
+        self.assertNotIn("8x", penalty_text)
+        self.assertNotIn("5x", penalty_text)
+        # 旧公式的描述方式："由 promise_conflict_rate(10x) + ..."
+        self.assertNotIn(
+            "promise_conflict_rate(10x)",
+            penalty_text
+        )
+
     # === P2-2: include_input_metrics ===
 
     def test_include_input_metrics_false(self):

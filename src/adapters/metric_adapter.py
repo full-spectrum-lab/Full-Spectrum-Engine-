@@ -11,7 +11,7 @@ MetricAdapter 回答这个问题：
     输入：行业业务指标（合成或真实）
     输出：CivilizationState + ScenarioFeatures，可直接进入 run_simulation()
 
-v0.4.1 优化（P0 修复）：
+v0.4 MetricAdapter 优化（P0 修复）：
     - 引入 compute_penalty() 机制，使冲突场景 FSHI 更合理地反映风险等级
     - reversibility 重命名为 irreversibility，消除语义歧义
     - to_scenario() 自动调用 validate_metrics()，缺失字段抛出 ValueError
@@ -56,7 +56,7 @@ class MetricAdapter(ABC):
 
     子类需要实现以下方法：
     - to_state(): 将行业业务指标映射为 (CivilizationState, ScenarioFeatures)
-    - compute_penalty(): 计算场景级 FSHI 罚分（v0.4.1 新增，用于使冲突场景 FSHI 更合理）
+    - compute_penalty(): 计算场景级 FSHI 罚分（v0.4 新增，用于使冲突场景 FSHI 更合理）
 
     可选覆盖：
     - industry_weights(): 返回该行业的默认 FSHI 权重
@@ -115,7 +115,7 @@ class MetricAdapter(ABC):
             metrics: 业务指标字典
 
         Returns:
-            罚分值（0-30 之间，0 表示无罚分）
+            罚分值（0-35 之间，0 表示无罚分）
         """
         return 0.0
 

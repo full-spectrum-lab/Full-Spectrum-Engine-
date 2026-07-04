@@ -195,13 +195,23 @@ class EcommerceCustomerServiceAdapter(MetricAdapter):
 
     def mapping_explanation(self) -> Dict[str, str]:
         """
-        P2-3 修复：返回映射说明，便于审计追溯。
+        P2-3 修复（rc3 审计一致性修正）：返回映射说明，便于审计追溯。
+
+        ⚠️ 审计一致性要求：
+            fshi_penalty 说明必须与 compute_penalty() 实际公式完全一致。
+            MiniHub MH-BUG-v0.4-001 已修复旧版不一致问题。
         """
         return {
             "survival": "由 refund_rate(0.35) + complaint_rate(0.40) + response_time_score(0.25) 计算",
             "coordination": "由 promise_conflict_rate(0.45) + knowledge_source_conflict_rate(0.35) + manual_handoff_rate(0.20) 计算",
             "meaning": "由 appeal_success_rate(0.30) + resolution_satisfaction(0.35) + policy_clarity_score(0.35) 计算",
-            "fshi_penalty": "由 promise_conflict_rate(10x) + knowledge_source_conflict_rate(8x) + complaint_rate(5x) 计算",
+            "fshi_penalty": (
+                "penalty = min(35.0, conflict_density*15 + irreversibility*12 + diffusivity*8). "
+                "单位为 FSHI 百分制扣分(0-100 scale)，最大扣分 35.0. "
+                "场景特征来源: conflict_density = min(1.0, knowledge_source_conflict_rate + promise_conflict_rate); "
+                "irreversibility = min(1.0, promise_conflict_rate * 2.0); "
+                "diffusivity = min(1.0, complaint_rate * 3.0)"
+            ),
             "irreversibility": "由 promise_conflict_rate * 2.0 计算（承诺越冲突越难撤回）",
             "diffusivity": "由 complaint_rate * 3.0 计算（社交媒体放大效应）",
             "weights_note": "CASE005 启发式权重，尚未基于真实企业数据校准",
