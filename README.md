@@ -1,14 +1,68 @@
 # Full Spectrum Engine
 
-> **v0.3 Candidate (Experimental)** — 全频谱协议的可运行仿真引擎
+> **v0.3.1-alpha (Deterministic)** — 全频谱协议的可运行仿真引擎
 
 [![License](https://img.shields.io/badge/License-Mulan%20PSL%20v2%20%2F%20Apache%202.0-blue)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10+-green)](https://www.python.org/)
-[![Status](https://img.shields.io/badge/Status-v0.3%20Candidate-orange)](#)
+[![Status](https://img.shields.io/badge/Status-v0.3.1%20Alpha-orange)](#)
+[![Tests](https://img.shields.io/badge/Tests-19%20passed-brightgreen)](#)
 
 全频谱协议可运行仿真引擎，用于多 Agent 文明动力学模拟、相变检测与治理控制。
 
 ---
+
+## English Summary
+
+**Full Spectrum Engine** is a local-first, offline-capable simulation engine for the Full Spectrum Protocol — a framework for multi-agent civilization dynamics, ethical strategy selection (ESS), and auditable AI governance.
+
+### What It Does
+
+- **Civilization State Modeling**: Three-dimensional state vector `S(t) = [Survival, Coordination, Meaning]`
+- **FSHI (Full Spectrum Health Index)**: Weighted health score with risk grading (EXCELLENT / NORMAL / WARNING / CRISIS / CRITICAL)
+- **ESS (Ethical Strategy Simulator)**: Multi-path strategy selection via pain minimization
+- **Dream Butterfly Validator**: Four-layer governance validation (boundary awareness / lifecycle / purity / awareness bomb)
+- **Runestone**: Immutable audit token with 8-dimensional RiskVector
+- **Causal Chain Report**: Structured decision audit trail
+- **MetricAdapter (v0.4)**: Industry-specific metric mapping (e-commerce customer service available)
+
+### Quick Start
+
+```bash
+git clone https://gitee.com/full-spectrum/full-spectrum-engine.git
+cd full-spectrum-engine
+pip install -r requirements.txt
+
+# Run a simulation
+python simulate.py --config examples/scenario_refund_conflict.json
+
+# Reproducible output with seed
+python simulate.py --config examples/scenario_refund_conflict.json --seed 42
+
+# Run tests
+python -m pytest tests -v
+```
+
+### Design Principles
+
+- **Local-First**: No data upload, no network dependency, no enterprise content collection
+- **Offline-Capable**: All simulation, validation, and report generation work fully offline
+- **Verifiable**: Every decision path has a complete causal chain record and Runestone audit token
+
+### Repository Ecosystem
+
+| Repository | Role | Platform |
+|------------|------|----------|
+| `full-spectrum-ethics` | Protocol specification (RFC, Schema, examples) | [GitHub](https://github.com/blackswan-ai-immunity/full-spectrum-ethics) / [Gitee](https://gitee.com/full-spectrum/full-spectrum-ethics) |
+| **`full-spectrum-engine`** | **Runnable engine (this repo)** | [Gitee](https://gitee.com/full-spectrum/full-spectrum-engine) |
+| `qpp` | Project control center (Wiki, roadmap, requirements) | [Gitee Wiki](https://gitee.com/full-spectrum/qpp/wikis/Home) |
+
+### License
+
+Dual license: Mulan PSL v2 (China) + Apache License 2.0 (International). See [LICENSE](LICENSE).
+
+---
+
+## 中文文档
 
 ## 设计承诺
 
@@ -96,6 +150,7 @@ for p in result.paths:
 | **Governance** | `src/governance/` | 梦蝶四层校验器（L1 边界自知/L3 成住坏空/L4 能所纯度/L5 觉性炸弹）+ 觉性炸弹引擎 |
 | **Bridge** | `src/bridge/` | 符石审计令牌（Runestone）+ 八维语义风险向量（RiskVector） |
 | **Safety** | `src/safety/` | 紧急制动系统 BSRM（FSHI 崩溃检测、生存危机熔断、守庙人多签复位） |
+| **Adapters** | `src/adapters/` | 行业指标适配器 MetricAdapter（v0.4：电商客服 CASE005） |
 | **Report** | `src/report_generator.py` | 因果链报告生成器（ESS 决策上下文、灵魂账户、频率干预方案） |
 
 ### 核心概念
@@ -150,12 +205,47 @@ ls test-records/2026-07-04-v0.3-candidate/
 
 ## 路线图
 
-- [x] v0.3 — 候选包：7 模块 + 8 实验 + 单元测试 + 因果链报告
-- [ ] v0.4 — Lyapunov 调节器集成 + 真实 L0 数据源接入
-- [ ] v0.5 — Docker 容器化 + REST API 接口
-- [ ] v1.0 — 稳定版 + 多行业 CASE 覆盖
+- [x] v0.3.0-alpha — 候选包：7 模块 + 8 实验 + 单元测试 + 因果链报告
+- [x] v0.3.1-alpha — 确定性仿真：`--seed` + golden sample + determinism test
+- [x] Schema 文档 — scenario-input / simulation-output / risk-vector / runestone
+- [x] v0.4 MetricAdapter — 电商客服适配器（CASE005 锚点）
+- [ ] v0.5 — REST API（薄封装，FastAPI/Flask）
+- [ ] v0.6 — SQLite 持久化 + 审计库
+- [ ] v0.7 — 行业 CASE 包（6 个行业）
+- [ ] v1.0-beta — 可公开推荐试用版
 
 完整路线图参见 [QPP Wiki](https://gitee.com/full-spectrum/qpp/wikis/Home)。
+
+### Schema 文档
+
+| Schema | 文件 |
+|--------|------|
+| Scenario Input | [docs/schema/scenario-input-schema.md](docs/schema/scenario-input-schema.md) |
+| Simulation Output | [docs/schema/simulation-output-schema.md](docs/schema/simulation-output-schema.md) |
+| RiskVector | [docs/schema/risk-vector-schema.md](docs/schema/risk-vector-schema.md) |
+| Runestone | [docs/schema/runestone-schema.md](docs/schema/runestone-schema.md) |
+
+### MetricAdapter（v0.4）
+
+```python
+from src.adapters.ecommerce_adapter import EcommerceCustomerServiceAdapter
+from simulate import run_simulation
+
+adapter = EcommerceCustomerServiceAdapter()
+metrics = {
+    "refund_rate": 0.15,
+    "complaint_rate": 0.12,
+    "promise_conflict_rate": 0.22,
+    "knowledge_source_conflict_rate": 0.18,
+    "manual_handoff_rate": 0.28,
+    "appeal_success_rate": 0.25,
+    "resolution_satisfaction": 0.48,
+    "response_time_score": 0.62,
+    "policy_clarity_score": 0.45,
+}
+scenario = adapter.to_scenario(metrics, simulation_id="CASE005_DEMO")
+result = run_simulation(scenario, seed=42)
+```
 
 ## 许可证
 
