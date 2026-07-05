@@ -1,15 +1,20 @@
 #!/usr/bin/env python3
 """
-v0.6 错误处理 + 数据最小化测试 (ERR-01a, ERR-01b, ERR-02, ERR-03, ERR-04, SEC-01, SEC-02)
+v0.6 错误处理 + 数据最小化测试 (ERR-01a, ERR-01b, ERR-02, ERR-03, ERR-04, SEC-01, SEC-02, SEC-03)
 
-7 个测试，覆盖：
+rc2 更新：
+    - SEC-02 修复：include_input_metrics=true 时验证 DB 实际包含 input_metrics（MH-BUG-v0.6-001）
+    - SEC-03 新增：header/body/DB 三者一致性测试
+
+测试覆盖：
     - DB 文件损坏
     - DB 表结构损坏
     - DB 只读
     - 非法分页参数
     - DELETE 安全阀（缺 confirm / 缺 before/all / 非本地绑定）
     - 数据最小化：include_input_metrics=false 时 DB 不含 input_metrics
-    - 数据最小化：include_input_metrics=true 时 DB 包含 input_metrics
+    - 数据最小化：include_input_metrics=true 时 DB 包含 input_metrics（rc2 修复）
+    - 一致性：header/body/DB 三者一致（rc2 新增）
 """
 
 import json
@@ -203,7 +208,7 @@ class TestPersistExcludesInputMetrics(unittest.TestCase):
 
 
 class TestPersistIncludesInputMetricsWhenExplicitTrue(unittest.TestCase):
-    """SEC-02: include_input_metrics=true 时用户显式授权，X-Input-Metrics-Persisted=true"""
+    """SEC-02: include_input_metrics=true 时 DB result_json 包含 input_metrics（rc2 修复 MH-BUG-v0.6-001）"""
 
     def test_persist_includes_input_metrics_when_explicit_true(self):
         db_path = _make_db_path()
@@ -224,15 +229,81 @@ class TestPersistIncludesInputMetricsWhenExplicitTrue(unittest.TestCase):
         # NFR-16: X-Input-Metrics-Persisted header should be true
         self.assertEqual(resp.headers.get("x-input-metrics-persisted"), "true")
 
-        # 查询 DB 中的 result_json — 确保持久化成功
+        # API response body 应包含 input_metrics
+        resp_body = resp.json()
+        self.assertIn("input_metrics", resp_body,
+                      "API response body must contain input_metrics when include_input_metrics=true")
+        # 验证 input_metrics 包含原始指标字段（如 refund_rate）
+        self.assertIn("refund_rate", resp_body["input_metrics"],
+                      "input_metrics must contain raw metric names like 'refund_rate'")
+
+        # 查询 DB 中的 result_json — 必须包含 input_metrics
         storage = app.state.storage
         result = storage.get_decision(decision_id)
         self.assertIsNotNone(result)
+        self.assertIn("input_metrics", result,
+                      "DB result_json must contain input_metrics when include_input_metrics=true")
+        self.assertIn("refund_rate", result["input_metrics"],
+                      "DB input_metrics must contain raw metric names like 'refund_rate'")
 
-        # 注意：run_simulation() 输出不直接包含 input_metrics（在 scenario._adapter 中），
-        # 但 include_input_metrics=true 表示用户已显式授权保留输入指标。
-        # 如果 run_simulation() 输出中包含 input_metrics，则 DB 中允许保留。
-        # 如果不包含，则 DB 中自然不包含 — 两种情况均合规。
+        # header-body-DB 三者一致性
+        self.assertEqual(
+            resp.headers.get("x-input-metrics-persisted"), "true",
+            "Header must be true when DB contains input_metrics"
+        )
+        self.assertIn("input_metrics", resp_body, "Body must contain input_metrics when header is true")
+        self.assertIn("input_metrics", result, "DB must contain input_metrics when header is true")
+
+
+class TestHeaderBodyDbConsistency(unittest.TestCase):
+    """SEC-03: X-Input-Metrics-Persisted header / API body / DB result_json 三者一致性（rc2 新增）"""
+
+    def test_consistency_when_false(self):
+        """include_input_metrics=false 时：header=false, body 不含, DB 不含"""
+        db_path = _make_db_path()
+        app = create_app(db_path=db_path)
+        client = TestClient(app)
+        metrics = _load_conflict_metrics()
+
+        resp = client.post("/api/v1/evaluate", json={
+            "industry": "ecommerce_customer_service",
+            "metrics": metrics,
+            "seed": 42,
+        })
+        self.assertEqual(resp.status_code, 200)
+        decision_id = resp.headers.get("x-decision-id")
+
+        # header = false
+        self.assertEqual(resp.headers.get("x-input-metrics-persisted"), "false")
+        # body 不含 input_metrics
+        self.assertNotIn("input_metrics", resp.json())
+        # DB 不含 input_metrics
+        result = app.state.storage.get_decision(decision_id)
+        self.assertNotIn("input_metrics", result)
+
+    def test_consistency_when_true(self):
+        """include_input_metrics=true 时：header=true, body 含, DB 含"""
+        db_path = _make_db_path()
+        app = create_app(db_path=db_path)
+        client = TestClient(app)
+        metrics = _load_conflict_metrics()
+
+        resp = client.post("/api/v1/evaluate", json={
+            "industry": "ecommerce_customer_service",
+            "metrics": metrics,
+            "seed": 42,
+            "include_input_metrics": True,
+        })
+        self.assertEqual(resp.status_code, 200)
+        decision_id = resp.headers.get("x-decision-id")
+
+        # header = true
+        self.assertEqual(resp.headers.get("x-input-metrics-persisted"), "true")
+        # body 含 input_metrics
+        self.assertIn("input_metrics", resp.json())
+        # DB 含 input_metrics
+        result = app.state.storage.get_decision(decision_id)
+        self.assertIn("input_metrics", result)
 
 
 if __name__ == "__main__":

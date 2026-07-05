@@ -257,6 +257,15 @@ async def evaluate(req: EvaluateRequest, request: Request, response: Response):
             detail=f"Internal simulation error: {str(e)}",
         )
 
+    # v0.6 rc2 修复 MH-BUG-v0.6-001: include_input_metrics=true 时将 input_metrics 注入 result
+    # 确保 X-Input-Metrics-Persisted header / API response body / DB result_json 三者一致
+    # run_simulation() 输出不包含 input_metrics（仅在 scenario._adapter 中），
+    # 因此需要显式注入到 result 中，使持久化数据与 header 声明一致
+    if has_adapter and req.include_input_metrics:
+        adapter_meta = scenario.get("_adapter", {})
+        if "input_metrics" in adapter_meta:
+            result["input_metrics"] = adapter_meta["input_metrics"]
+
     # 生成 decision_id（P0-1：与 runestone_id 严格区分）
     decision_id = _generate_decision_id(scenario, req.seed)
 
