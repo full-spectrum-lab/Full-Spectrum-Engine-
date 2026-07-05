@@ -17,4 +17,4 @@ Full Spectrum Engine — REST API Package (v0.5-alpha)
     - 不做认证 / 持久化 / SaaS / 协议网络
 """
 
-__version__ = "0.5.0-alpha-rc1"
+__version__ = "0.5.0rc2"

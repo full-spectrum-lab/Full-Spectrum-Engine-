@@ -1,10 +1,10 @@
 # Full Spectrum Engine
 
-> **v0.5.0-alpha-rc1 (REST API)** — 全频谱协议的可运行仿真引擎
+> **v0.5.0-alpha-rc2 (REST API)** — 全频谱协议的可运行仿真引擎
 
 [![License](https://img.shields.io/badge/License-Mulan%20PSL%20v2%20%2F%20Apache%202.0-blue)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10+-green)](https://www.python.org/)
-[![Status](https://img.shields.io/badge/Status-v0.5.0%20Alpha%20RC1-orange)](#)
+[![Status](https://img.shields.io/badge/Status-v0.5.0%20Alpha%20RC2-orange)](#)
 [![Tests](https://img.shields.io/badge/Tests-68%20passed-brightgreen)](#)
 
 全频谱协议可运行仿真引擎，用于多 Agent 文明动力学模拟、相变检测与治理控制。
@@ -216,7 +216,7 @@ ls test-records/2026-07-04-v0.3-candidate/
 - [x] v0.3.1-alpha — 确定性仿真：`--seed` + golden sample + determinism test
 - [x] Schema 文档 — scenario-input / simulation-output / risk-vector / runestone
 - [x] v0.4.0-alpha — MetricAdapter + 电商客服适配器（CASE005）+ penalty + golden sample + MiniHub 两轮测试通过
-- [ ] v0.5.0-alpha — REST API（薄封装，FastAPI）— rc1 实现，待 MiniHub 测试
+- [ ] v0.5.0-alpha — REST API（薄封装，FastAPI）— rc2 修复，待 MiniHub 复测
 - [ ] v0.6 — SQLite 持久化 + 审计库
 - [ ] v0.7 — 行业 CASE 包（6 个行业）
 - [ ] v1.0-beta — 可公开推荐试用版

@@ -42,7 +42,7 @@ from src.bridge.runestone import Runestone, RiskVector, ReasonField  # noqa: E40
 router = APIRouter(prefix="/api/v1", tags=["v0.5-alpha"])
 
 # API 版本标识
-API_VERSION = "0.5.0-alpha-rc1"
+API_VERSION = "0.5.0rc2"
 ENGINE_VERSION = "0.4.0-alpha"
 
 # 风险向量必需字段（与 RiskVector.to_dict() 一致）

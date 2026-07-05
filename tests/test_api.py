@@ -40,7 +40,7 @@ from simulate import run_simulation, load_scenario
 
 def _load_conflict_metrics():
     """加载电商冲突场景指标"""
-    with open(os.path.join(_PROJECT_ROOT, "examples", "metrics_ecommerce_conflict.json")) as f:
+    with open(os.path.join(_PROJECT_ROOT, "examples", "metrics_ecommerce_conflict.json"), encoding="utf-8") as f:
         return json.load(f)["metrics"]
 
 
@@ -88,7 +88,7 @@ class TestEvaluateDirectMode(unittest.TestCase):
     def setUpClass(cls):
         cls.app = create_app()
         cls.client = TestClient(cls.app)
-        with open(os.path.join(_PROJECT_ROOT, "examples", "scenario_refund_conflict.json")) as f:
+        with open(os.path.join(_PROJECT_ROOT, "examples", "scenario_refund_conflict.json"), encoding="utf-8") as f:
             cls.scenario = json.load(f)
 
     def test_evaluate_direct_mode_returns_200(self):
@@ -166,7 +166,7 @@ class TestEvaluateDecisionId(unittest.TestCase):
     def setUpClass(cls):
         cls.app = create_app()
         cls.client = TestClient(cls.app)
-        with open(os.path.join(_PROJECT_ROOT, "examples", "scenario_refund_conflict.json")) as f:
+        with open(os.path.join(_PROJECT_ROOT, "examples", "scenario_refund_conflict.json"), encoding="utf-8") as f:
             cls.scenario = json.load(f)
 
     def test_evaluate_returns_decision_id_header(self):
@@ -350,7 +350,7 @@ class TestDecisionsEndpoint(unittest.TestCase):
     def setUpClass(cls):
         cls.app = create_app()
         cls.client = TestClient(cls.app)
-        with open(os.path.join(_PROJECT_ROOT, "examples", "scenario_refund_conflict.json")) as f:
+        with open(os.path.join(_PROJECT_ROOT, "examples", "scenario_refund_conflict.json"), encoding="utf-8") as f:
             cls.scenario = json.load(f)
 
     def test_decisions_lookup_returns_200(self):

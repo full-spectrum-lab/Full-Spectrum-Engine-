@@ -4,13 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "full-spectrum-engine"
-version = "0.5.0-alpha-rc1"
+version = "0.5.0rc2"
 description = "Full Spectrum Protocol — 可运行仿真引擎 (v0.5.0-alpha REST API)"
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.24.0"]
-
-[project.optional-dependencies]
-api = ["fastapi>=0.100.0", "uvicorn>=0.23.0"]
 license = {text = "Mulan PSL v2 / Apache 2.0 (dual license)"}
 authors = [
     {name = "Full Spectrum Guardian Network", email = "527980484@qq.com"},
@@ -26,6 +23,14 @@ classifiers = [
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.optional-dependencies]
+api = [
+    "fastapi>=0.100.0",
+    "uvicorn>=0.23.0",
+    "pytest>=8.0.0",
+    "httpx>=0.25.0",
 ]
 
 [project.urls]
