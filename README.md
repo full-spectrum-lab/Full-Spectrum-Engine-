@@ -1,30 +1,35 @@
 # Full Spectrum Engine
 
-> **v0.5.0-alpha (REST API)** — 全频谱协议的可运行仿真引擎
+> **v0.6.0-alpha (SQLite Persistence & Audit API)** — 全频谱协议的本地优先可运行仿真引擎
 
 [![License](https://img.shields.io/badge/License-Mulan%20PSL%20v2%20%2F%20Apache%202.0-blue)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10+-green)](https://www.python.org/)
-[![Status](https://img.shields.io/badge/Status-v0.5.0%20Alpha-orange)](#)
-[![Tests](https://img.shields.io/badge/Tests-68%20passed-brightgreen)](#)
+[![Status](https://img.shields.io/badge/Status-v0.6.0%20Alpha-orange)](#)
+[![Tests](https://img.shields.io/badge/Tests-116%20passed-brightgreen)](#)
 
-全频谱协议可运行仿真引擎，用于多 Agent 文明动力学模拟、相变检测与治理控制。
+Full Spectrum Engine 是全频谱协议的本地优先可运行仿真引擎，用于将 AI 行为、知识源冲突、风险显影、审计留痕与 ESS-lite 路径推演转化为可测试、可复现、可导出的结构化记录。
+
+引擎默认不上传数据、不连接协议网络、不收集企业内容，也不替企业执行最终业务决策。
 
 ---
 
 ## English Summary
 
-**Full Spectrum Engine** is a local-first, offline-capable simulation engine for the Full Spectrum Protocol — a framework for multi-agent civilization dynamics, ethical strategy selection (ESS), and auditable AI governance.
+**Full Spectrum Engine** is a local-first, offline-capable simulation engine for the Full Spectrum Protocol. It converts AI behavior, knowledge-source conflicts, risk signals, audit traces, and optional ESS-lite path simulations into reproducible, testable, and exportable records.
+
+It is designed for internal AI governance, customer-service risk inspection, auditable decision trails, and protocol-compatible simulation. By default, it does not upload data, does not connect to any protocol network, and does not execute final business decisions on behalf of an enterprise.
 
 ### What It Does
 
 - **Civilization State Modeling**: Three-dimensional state vector `S(t) = [Survival, Coordination, Meaning]`
 - **FSHI (Full Spectrum Health Index)**: Weighted health score with risk grading (EXCELLENT / NORMAL / WARNING / CRISIS / CRITICAL)
-- **ESS (Ethical Strategy Simulator)**: Multi-path strategy selection via pain minimization
-- **Dream Butterfly Validator**: Four-layer governance validation (boundary awareness / lifecycle / purity / awareness bomb)
-- **Runestone**: Immutable audit token with 8-dimensional RiskVector
-- **Causal Chain Report**: Structured decision audit trail
-- **MetricAdapter (v0.4)**: Industry-specific metric mapping (e-commerce customer service available)
-- **REST API (v0.5)**: Local HTTP API layer (FastAPI), CLI-compatible, no external dependencies
+- **RiskAlert / RiskVector**: Structured risk detection and 8-dimensional semantic risk vector
+- **Runestone**: Auditable decision token for simulation and traceability
+- **AuditTrace / Causal Chain Report**: Structured audit trail and human-readable report
+- **MetricAdapter (v0.4)**: Industry-specific metric mapping, currently including e-commerce customer service
+- **REST API (v0.5)**: Local HTTP API layer powered by FastAPI
+- **SQLite Persistence (v0.6)**: Local audit storage for decisions and runestones, with query, TTL cleanup, and capacity management
+- **ESS-lite (Optional)**: Internal path-simulation module for non-binding treatment suggestions; it does not replace enterprise final decisions
 
 ### Quick Start
 
@@ -42,7 +47,7 @@ python simulate.py --config examples/scenario_refund_conflict.json --seed 42
 # Run tests
 python -m pytest tests -v
 
-# Start REST API server (v0.5)
+# Start REST API server (v0.6)
 pip install -e ".[api]"
 python -m src.api.server
 # API docs at http://127.0.0.1:8000/docs
@@ -53,6 +58,8 @@ python -m src.api.server
 - **Local-First**: No data upload, no network dependency, no enterprise content collection
 - **Offline-Capable**: All simulation, validation, and report generation work fully offline
 - **Verifiable**: Every decision path has a complete causal chain record and Runestone audit token
+- **Non-Execution System**: The engine outputs risk signals, audit records, reports, and ESS-lite suggestions only; it does not execute refunds, compensations, penalties, bans, or final rulings on behalf of an enterprise
+- **ESS-lite Optional**: Enterprises may use only risk detection and audit capabilities, or enable ESS-lite for path-simulation suggestions
 
 ### Repository Ecosystem
 
@@ -75,6 +82,16 @@ Dual license: Mulan PSL v2 (China) + Apache License 2.0 (International). See [LI
 - **本地优先**：引擎默认不上传数据、不连接协议网络、不收集企业内容
 - **可断网运行**：所有仿真、验证、报告生成均可在完全离线环境下完成
 - **可验证**：每个决策路径都有完整的因果链记录和符石审计令牌
+- **非执行系统**：引擎只输出风险、审计记录、报告与 ESS-lite 推演建议，不替企业执行退款、赔付、处罚、封禁或最终裁决
+- **ESS-lite 可选**：企业可以只使用风险检测与审计能力，也可以启用 ESS-lite 获得路径推演建议
+
+## Engine 与 ESS-lite 的关系
+
+Full Spectrum Engine 是一个本地优先的风险显影、审计留痕与仿真推演引擎。它默认负责将 AI 对话、Agent 行为、知识源冲突和业务事件转化为 RiskAlert、RiskVector、Runestone、AuditTrace 与人类可读报告。
+
+ESS-lite 是 Engine 内部的可选路径推演模块，用于在风险已经被显影之后，对不同处理路径进行非强制性后果推演。例如：立即执行、严格拒绝、人工复核、暂缓处理等路径各自会带来什么收益、代价和责任变化。
+
+企业可以只使用 Engine 的风险检测与审计能力，也可以启用 ESS-lite 获得路径推演建议。无论是否启用 ESS-lite，系统都不替代企业、人工主管、客服、法务或业务系统作出最终裁决。
 
 ## 与协议规范的关系
 
@@ -126,7 +143,7 @@ from src.engine.ess import ESS, ESSConfig
 # 1. 定义当前文明状态
 S = CivilizationState(survival=0.72, coordination=0.65, meaning=0.58)
 
-# 2. 运行 ESS 伦理觉性模拟器
+# 2. 运行 ESS-lite 推演
 ess = ESS(ESSConfig(horizon=5, num_candidates=10))
 W, result = ess.select_strategy_with_result(S)
 
@@ -147,18 +164,32 @@ for p in result.paths:
 
 ## 模块架构
 
+### Core Modules
+
 | 模块 | 路径 | 功能 |
 |------|------|------|
 | **Core** | `src/core/` | 文明状态向量 `S(t) = [S_l, S_m, S_h]^T` + FSHI 频段健康指数计算 |
-| **Engine** | `src/engine/` | ESS 伦理觉性模拟器（多路径推演、痛苦最小化）+ 多 Agent 策略聚合 |
-| **Observation** | `src/observation/` | L0 现实锚定层（复合观测算子、压缩映射、多源融合） |
-| **Guardian** | `src/guardian/` | 守庙人网络（2/3 多签投票、提案治理）+ Lyapunov 调节器 |
-| **Governance** | `src/governance/` | 梦蝶四层校验器（L1 边界自知/L3 成住坏空/L4 能所纯度/L5 觉性炸弹）+ 觉性炸弹引擎 |
 | **Bridge** | `src/bridge/` | 符石审计令牌（Runestone）+ 八维语义风险向量（RiskVector） |
-| **Safety** | `src/safety/` | 紧急制动系统 BSRM（FSHI 崩溃检测、生存危机熔断、守庙人多签复位） |
 | **Adapters** | `src/adapters/` | 行业指标适配器 MetricAdapter（v0.4：电商客服 CASE005） |
-| **API** | `src/api/` | REST API 薄封装层（v0.5：FastAPI，4 个端点，本地优先） |
-| **Report** | `src/report_generator.py` | 因果链报告生成器（ESS 决策上下文、灵魂账户、频率干预方案） |
+| **Storage** | `src/storage/` | SQLite 本地持久化后端，保存 decision / runestone 审计记录，支持查询、TTL 清理与容量管理 |
+| **API** | `src/api/` | REST API 薄封装层（v0.6：FastAPI + SQLite 持久化 + 审计查询） |
+| **Report** | `src/report_generator.py` | 因果链报告生成器 |
+
+### Optional / Simulation Modules
+
+| 模块 | 路径 | 功能 |
+|------|------|------|
+| **Engine / ESS-lite** | `src/engine/` | 多路径推演、痛苦比较、非强制性路径建议 |
+| **Observation** | `src/observation/` | L0 现实锚定层（复合观测算子、压缩映射、多源融合） |
+| **Safety** | `src/safety/` | 紧急制动系统 BSRM（FSHI 崩溃检测、生存危机熔断、守庙人多签复位） |
+
+### Research / Experimental Modules
+
+| 模块 | 路径 | 功能 |
+|------|------|------|
+| **Guardian** | `src/guardian/` | 守庙人网络（2/3 多签投票、提案治理）+ Lyapunov 调节器 |
+| **Governance** | `src/governance/` | 梦蝶四层校验器 + 觉性炸弹引擎 |
+| **Experiments** | `experiments/` | A-H 研究实验脚本 |
 
 ### 核心概念
 
@@ -216,10 +247,16 @@ ls test-records/2026-07-04-v0.3-candidate/
 - [x] v0.3.1-alpha — 确定性仿真：`--seed` + golden sample + determinism test
 - [x] Schema 文档 — scenario-input / simulation-output / risk-vector / runestone
 - [x] v0.4.0-alpha — MetricAdapter + 电商客服适配器（CASE005）+ penalty + golden sample + MiniHub 两轮测试通过
-- [x] v0.5.0-alpha — REST API（薄封装，FastAPI）— MiniHub rc2 复测通过，已封板发布
-- [ ] v0.6 — SQLite 持久化 + 审计库
-- [ ] v0.7 — 行业 CASE 包（6 个行业）
+- [x] v0.5.0-alpha — REST API 薄封装，FastAPI，本地优先
+- [x] v0.6.0-alpha — SQLite 持久化 + 审计查询 API + retention / cleanup 机制
+- [ ] v0.7-alpha — 行业 CASE 包与验证套件：聚焦电商 + 物流四主 CASE
 - [ ] v1.0-beta — 可公开推荐试用版
+
+v0.7 将优先聚焦四个主 CASE：
+- CASE002：电商 AI 客服质检与系统优化样例
+- CASE005：电商 AI 客服知识源冲突审计样例
+- CASE006：物流 AI 客服知识源冲突审计样例
+- CASE007：物流 AI 客服质检与系统优化样例
 
 完整路线图参见 [QPP Wiki](https://gitee.com/full-spectrum/qpp/wikis/Home)。
 
@@ -254,9 +291,9 @@ scenario = adapter.to_scenario(metrics, simulation_id="CASE005_DEMO")
 result = run_simulation(scenario, seed=42)
 ```
 
-### REST API（v0.5-alpha）
+### REST API（v0.6-alpha）
 
-v0.5 在 CLI 之上提供本地 HTTP API 薄封装，不修改引擎核心。
+v0.6 在 v0.5 REST API 基础上增加 SQLite 持久化与审计查询能力。API 仍然是本地优先开发接口，不是生产服务。
 
 ```bash
 # 安装 API 依赖
@@ -269,37 +306,63 @@ python -m src.api.server
 # http://127.0.0.1:8000/docs
 ```
 
-4 个端点：
+当前主要端点：
+
+```text
+GET    /api/v1/health
+POST   /api/v1/evaluate
+POST   /api/v1/runestone
+GET    /api/v1/decisions/{decision_id}
+GET    /api/v1/audit/decisions
+GET    /api/v1/audit/runestones
+GET    /api/v1/audit/runestones/{runestone_id}
+DELETE /api/v1/audit/decisions
+```
 
 ```bash
-# 1. 健康检查
+# 健康检查
 curl http://127.0.0.1:8000/api/v1/health
 
-# 2. 仿真评估 — 直接模式
+# 仿真评估 — 直接模式
 curl -X POST http://127.0.0.1:8000/api/v1/evaluate \
   -H "Content-Type: application/json" \
   -d '{"scenario": <scenario.json content>, "seed": 42}'
 
-# 3. 仿真评估 — 适配器模式
+# 仿真评估 — 适配器模式
 curl -X POST http://127.0.0.1:8000/api/v1/evaluate \
   -H "Content-Type: application/json" \
   -d '{"industry": "ecommerce_customer_service", "metrics": {...}, "seed": 42}'
 
-# 4. 符石生成
+# 符石生成
 curl -X POST http://127.0.0.1:8000/api/v1/runestone \
   -H "Content-Type: application/json" \
   -d '{"decision": "W3", "reason": {"enterprise_id": "test", "rule_version": "v0.3"}, "risk_vector": {...}, "seed": 42}'
 
-# 5. 决策查询
+# 决策查询
 curl http://127.0.0.1:8000/api/v1/decisions/{decision_id}
+
+# 审计查询 — 决策列表
+curl http://127.0.0.1:8000/api/v1/audit/decisions
+
+# 审计查询 — 符石列表
+curl http://127.0.0.1:8000/api/v1/audit/runestones
+
+# 审计查询 — 单个符石
+curl http://127.0.0.1:8000/api/v1/audit/runestones/{runestone_id}
+
+# 数据清理（带安全阀：confirm=true + before=<UTC ISO> 或 all=true）
+curl -X DELETE "http://127.0.0.1:8000/api/v1/audit/decisions?confirm=true&all=true"
 ```
 
 **已知限制 (Known Limitations)：**
-- 存储模式: volatile-memory（服务重启后所有记录丢失）
-- 不做认证授权
-- 不做持久化
-- 不做生产级部署
-- 默认绑定 127.0.0.1（非本地绑定时会打印警告）
+
+- 本地开发接口，不是生产级服务；
+- 默认绑定 127.0.0.1；
+- SQLite 为单进程本地持久化，不建议多 worker 并发写同一个 DB；
+- 不做认证授权；
+- 不上传企业数据；
+- 不连接协议网络；
+- 清理接口必须带安全确认参数（confirm + before/all）。
 
 更多示例见 [examples/api_curl_examples.sh](examples/api_curl_examples.sh)。
 
