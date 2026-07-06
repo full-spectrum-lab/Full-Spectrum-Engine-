@@ -1,11 +1,11 @@
 # Full Spectrum Engine
 
-> **v0.6.0-alpha (SQLite Persistence & Audit API)** — 全频谱协议的本地优先可运行仿真引擎
+> **v0.7.0-alpha (Industry CASE Pack)** — 全频谱协议的本地优先可运行仿真引擎
 
 [![License](https://img.shields.io/badge/License-Mulan%20PSL%20v2%20%2F%20Apache%202.0-blue)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10+-green)](https://www.python.org/)
-[![Status](https://img.shields.io/badge/Status-v0.6.0%20Alpha-orange)](#)
-[![Tests](https://img.shields.io/badge/Tests-116%20passed-brightgreen)](#)
+[![Status](https://img.shields.io/badge/Status-v0.7.0%20Alpha-orange)](#)
+[![Tests](https://img.shields.io/badge/Tests-123%20passed-brightgreen)](#)
 
 Full Spectrum Engine 是全频谱协议的本地优先可运行仿真引擎，用于将 AI 行为、知识源冲突、风险显影、审计留痕与 ESS-lite 路径推演转化为可测试、可复现、可导出的结构化记录。
 
@@ -249,7 +249,7 @@ ls test-records/2026-07-04-v0.3-candidate/
 - [x] v0.4.0-alpha — MetricAdapter + 电商客服适配器（CASE005）+ penalty + golden sample + MiniHub 两轮测试通过
 - [x] v0.5.0-alpha — REST API 薄封装，FastAPI，本地优先
 - [x] v0.6.0-alpha — SQLite 持久化 + 审计查询 API + retention / cleanup 机制
-- [ ] v0.7-alpha — 行业 CASE 包与验证套件：聚焦电商 + 物流四主 CASE
+- [x] v0.7.0-alpha — 行业 CASE 包与验证套件：物流适配器 + 4 主 CASE（电商质检/物流质检/电商审计/物流审计）+ RiskVector 方案B + MiniHub 三轮测试通过
 - [ ] v1.0-beta — 可公开推荐试用版
 
 v0.7 将优先聚焦四个主 CASE：
