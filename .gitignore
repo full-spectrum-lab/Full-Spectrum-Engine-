@@ -6,3 +6,9 @@ venv/
 *.egg-info/
 build/
 dist/
+
+# v0.6: SQLite database files
+data/
+*.db
+*.db-wal
+*.db-shm

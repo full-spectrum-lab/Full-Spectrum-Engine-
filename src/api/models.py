@@ -121,6 +121,9 @@ class HealthResponse(BaseModel):
 
     health 是唯一有自定义响应结构的端点。
     其他端点的响应 body 严格兼容 CLI 输出。
+
+    v0.6: storage_mode 默认值更新为 sqlite-persistent。
+    v0.6: 新增 db_path/db_size_bytes/decision_count/runestone_count/ttl_days/max_records (可选字段)。
     """
     status: str = Field(description="服务状态: 'ok'")
     version: str = Field(description="API 版本号")
@@ -129,10 +132,61 @@ class HealthResponse(BaseModel):
         description="已注册的适配器行业标识列表"
     )
     storage_mode: str = Field(
-        default="memory",
-        description="存储模式: 'memory' (volatile, 重启丢失)"
+        default="sqlite-persistent",
+        description="存储模式: 'sqlite-persistent' (v0.6 SQLite 持久化)"
     )
     network_exposure: str = Field(
         default="local",
         description="网络暴露级别: 'local' (127.0.0.1) 或 'non-local' (0.0.0.0)"
     )
+    # v0.6 新增字段 (可选，向后兼容)
+    db_path: Optional[str] = Field(default=None, description="SQLite 数据库绝对路径")
+    db_size_bytes: Optional[int] = Field(default=None, description="数据库文件大小 (bytes)")
+    decision_count: Optional[int] = Field(default=None, description="决策记录总数")
+    runestone_count: Optional[int] = Field(default=None, description="符石记录总数")
+    ttl_days: Optional[int] = Field(default=None, description="TTL 天数 (0=不自动清理)")
+    max_records: Optional[int] = Field(default=None, description="decisions 最大记录数")
+
+
+# ============================================================
+# v0.6 新增：审计列表查询模型
+# ============================================================
+
+class DecisionListItem(BaseModel):
+    """决策列表项（不含完整结果）"""
+    decision_id: str
+    simulation_id: Optional[str] = None
+    runestone_id: Optional[str] = None
+    created_at: str
+    adapter: Optional[str] = None
+    seed: Optional[int] = None
+
+
+class DecisionListResponse(BaseModel):
+    """决策列表响应"""
+    items: List[Dict[str, Any]]
+    total: int
+    limit: int
+    offset: int
+
+
+class RunestoneListItem(BaseModel):
+    """符石列表项"""
+    runestone_id: str
+    decision_id: Optional[str] = None  # 独立 runestone 时为 None
+    created_at: str
+    parent_runestone: Optional[str] = None
+
+
+class RunestoneListResponse(BaseModel):
+    """符石列表响应"""
+    items: List[Dict[str, Any]]
+    total: int
+    limit: int
+    offset: int
+
+
+class DeleteDataResponse(BaseModel):
+    """数据清理响应"""
+    deleted_decisions: int
+    deleted_runestones: int

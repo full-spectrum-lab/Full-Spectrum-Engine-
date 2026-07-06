@@ -25,6 +25,7 @@ import copy
 import json
 import os
 import sys
+import tempfile
 import unittest
 
 # 确保项目根目录在 path 中
@@ -36,6 +37,16 @@ from fastapi.testclient import TestClient
 from src.api.server import create_app
 from src.api.registry import get_registry
 from simulate import run_simulation, load_scenario
+
+# v0.6: 测试使用临时 DB 目录，避免污染工作目录
+_TEST_DB_DIR = tempfile.mkdtemp(prefix="fse_test_api_")
+
+
+def _create_test_app(**kwargs):
+    """v0.6: 创建带临时 DB 路径的测试 app"""
+    import uuid
+    db_path = os.path.join(_TEST_DB_DIR, f"test_{uuid.uuid4().hex[:8]}.db")
+    return create_app(db_path=db_path, **kwargs)
 
 
 def _load_conflict_metrics():
@@ -49,7 +60,7 @@ class TestHealthEndpoint(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.app = create_app()
+        cls.app = _create_test_app()
         cls.client = TestClient(cls.app)
 
     def test_health_returns_200(self):
@@ -65,7 +76,7 @@ class TestHealthEndpoint(unittest.TestCase):
         self.assertIn("version", data)
         self.assertIn("engine_version", data)
         self.assertIn("storage_mode", data)
-        self.assertEqual(data["storage_mode"], "memory")
+        self.assertEqual(data["storage_mode"], "sqlite-persistent")
 
     def test_health_returns_registered_adapters(self):
         """E-03: health 返回已注册适配器列表"""
@@ -86,7 +97,7 @@ class TestEvaluateDirectMode(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.app = create_app()
+        cls.app = _create_test_app()
         cls.client = TestClient(cls.app)
         with open(os.path.join(_PROJECT_ROOT, "examples", "scenario_refund_conflict.json"), encoding="utf-8") as f:
             cls.scenario = json.load(f)
@@ -117,7 +128,7 @@ class TestEvaluateAdapterMode(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.app = create_app()
+        cls.app = _create_test_app()
         cls.client = TestClient(cls.app)
         cls.metrics = _load_conflict_metrics()
 
@@ -164,7 +175,7 @@ class TestEvaluateDecisionId(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.app = create_app()
+        cls.app = _create_test_app()
         cls.client = TestClient(cls.app)
         with open(os.path.join(_PROJECT_ROOT, "examples", "scenario_refund_conflict.json"), encoding="utf-8") as f:
             cls.scenario = json.load(f)
@@ -212,7 +223,7 @@ class TestEvaluateErrorHandling(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.app = create_app()
+        cls.app = _create_test_app()
         cls.client = TestClient(cls.app)
 
     def test_evaluate_both_modes_returns_422(self):
@@ -256,7 +267,7 @@ class TestRunestoneEndpoint(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.app = create_app()
+        cls.app = _create_test_app()
         cls.client = TestClient(cls.app)
         cls.valid_rv = {
             "survival_impact": 0.3,
@@ -348,7 +359,7 @@ class TestDecisionsEndpoint(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.app = create_app()
+        cls.app = _create_test_app()
         cls.client = TestClient(cls.app)
         with open(os.path.join(_PROJECT_ROOT, "examples", "scenario_refund_conflict.json"), encoding="utf-8") as f:
             cls.scenario = json.load(f)
@@ -385,7 +396,7 @@ class TestCorsAndHeaders(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.app = create_app()
+        cls.app = _create_test_app()
         cls.client = TestClient(cls.app)
 
     def test_cors_options_preflight_returns_200(self):
@@ -412,7 +423,7 @@ class TestCorsAndHeaders(unittest.TestCase):
     def test_x_storage_mode_header_on_all_responses(self):
         """E-28: 所有响应包含 X-Storage-Mode header（P1-1, 千问A）"""
         resp = self.client.get("/api/v1/health")
-        self.assertEqual(resp.headers.get("x-storage-mode"), "volatile-memory")
+        self.assertEqual(resp.headers.get("x-storage-mode"), "sqlite-persistent")
 
     def test_x_full_spectrum_notice_header_on_all_responses(self):
         """E-29: 所有响应包含 X-Full-Spectrum-Notice header（P1-1）"""
