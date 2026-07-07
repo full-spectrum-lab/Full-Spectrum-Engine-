@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Full Spectrum Engine API — 路由定义 (v0.7-alpha)
+Full Spectrum Engine API — 路由定义 (v0.7.2-alpha)
 
 8 个端点：
     GET    /api/v1/health                    — 健康检查（增强：storage metadata）
@@ -47,11 +47,11 @@ if _PROJECT_ROOT not in sys.path:
 from simulate import run_simulation  # noqa: E402
 from src.bridge.runestone import Runestone, RiskVector, ReasonField  # noqa: E402
 
-router = APIRouter(prefix="/api/v1", tags=["v0.7-alpha"])
+router = APIRouter(prefix="/api/v1", tags=["v0.7.2-alpha"])
 
 # API 版本标识
-API_VERSION = "0.7.0a1"
-ENGINE_VERSION = "0.7.0-alpha"
+API_VERSION = "0.7.2a1"
+ENGINE_VERSION = "0.7.2-alpha"
 
 # 风险向量必需字段（与 RiskVector.to_dict() 一致）
 # 注意：reversibility 字段名保留以兼容协议规范，语义为 irreversibility（值越高越不可逆）
@@ -117,7 +117,7 @@ def _validate_risk_vector(rv_dict: dict) -> None:
     missing = [f for f in RISK_VECTOR_FIELDS if f not in rv_dict]
     if missing:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail=f"Invalid risk_vector: missing fields: {missing}. Required fields: {RISK_VECTOR_FIELDS}",
         )
     # 校验值类型
@@ -125,7 +125,7 @@ def _validate_risk_vector(rv_dict: dict) -> None:
         val = rv_dict[field]
         if not isinstance(val, (int, float)):
             raise HTTPException(
-                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
                 detail=f"Invalid risk_vector: field '{field}' must be a number, got {type(val).__name__}",
             )
 
@@ -202,13 +202,13 @@ async def evaluate(req: EvaluateRequest, request: Request, response: Response):
 
     if has_scenario and has_adapter:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail="Cannot use both 'scenario' (direct mode) and 'industry'+'metrics' (adapter mode). Choose one.",
         )
 
     if not has_scenario and not has_adapter:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail="Must provide either 'scenario' (direct mode) or 'industry'+'metrics' (adapter mode).",
         )
 
@@ -221,7 +221,7 @@ async def evaluate(req: EvaluateRequest, request: Request, response: Response):
         adapter = registry.get(req.industry)
         if adapter is None:
             raise HTTPException(
-                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
                 detail=f"Unregistered adapter: '{req.industry}'. Registered adapters: {registry.list_industries()}",
             )
 
@@ -229,7 +229,7 @@ async def evaluate(req: EvaluateRequest, request: Request, response: Response):
         missing = adapter.validate_metrics(req.metrics)
         if missing:
             raise HTTPException(
-                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
                 detail=f"Missing required metrics for '{req.industry}': {missing}. Required: {adapter.required_metrics}",
             )
 
@@ -249,7 +249,7 @@ async def evaluate(req: EvaluateRequest, request: Request, response: Response):
         result = run_simulation(scenario, seed=req.seed)
     except ValueError as e:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail=f"Simulation error: {str(e)}",
         )
     except Exception as e:
@@ -323,7 +323,7 @@ async def create_runestone(req: RunestoneRequest, request: Request, response: Re
     # 校验 reason 字段
     if "enterprise_id" not in req.reason or "rule_version" not in req.reason:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail="reason must contain 'enterprise_id' and 'rule_version' fields.",
         )
 
@@ -339,7 +339,7 @@ async def create_runestone(req: RunestoneRequest, request: Request, response: Re
         risk_vector = RiskVector(**req.risk_vector)
     except Exception as e:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail=f"Failed to construct runestone components: {str(e)}",
         )
 
@@ -462,7 +462,7 @@ async def list_decisions(
 
     if limit < 1 or limit > 100:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail={
                 "message": "limit must be between 1 and 100",
                 "error_code": "VALIDATION_ERROR",
@@ -470,7 +470,7 @@ async def list_decisions(
         )
     if offset < 0:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail={
                 "message": "offset must be >= 0",
                 "error_code": "VALIDATION_ERROR",
@@ -483,7 +483,7 @@ async def list_decisions(
             datetime.fromisoformat(since.replace("Z", "+00:00"))
         except ValueError:
             raise HTTPException(
-                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
                 detail={
                     "message": f"Invalid 'since' format: {since}, use UTC ISO 8601",
                     "error_code": "VALIDATION_ERROR",
@@ -518,7 +518,7 @@ async def list_runestones(
 
     if limit < 1 or limit > 100:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail={
                 "message": "limit must be between 1 and 100",
                 "error_code": "VALIDATION_ERROR",
@@ -526,7 +526,7 @@ async def list_runestones(
         )
     if offset < 0:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail={
                 "message": "offset must be >= 0",
                 "error_code": "VALIDATION_ERROR",
@@ -538,7 +538,7 @@ async def list_runestones(
             datetime.fromisoformat(since.replace("Z", "+00:00"))
         except ValueError:
             raise HTTPException(
-                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
                 detail={
                     "message": f"Invalid 'since' format: {since}, use UTC ISO 8601",
                     "error_code": "VALIDATION_ERROR",
@@ -610,7 +610,7 @@ async def delete_data(
     # Safety valve 2: confirm parameter
     if confirm != "true":
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail={
                 "message": "Missing confirm=true parameter",
                 "error_code": "VALIDATION_ERROR",
@@ -626,7 +626,7 @@ async def delete_data(
             datetime.fromisoformat(before.replace("Z", "+00:00"))
         except ValueError:
             raise HTTPException(
-                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
                 detail={
                     "message": f"Invalid 'before' format: {before}, use UTC ISO 8601",
                     "error_code": "VALIDATION_ERROR",
@@ -636,7 +636,7 @@ async def delete_data(
         return storage.delete_data(before=before)
     else:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail={
                 "message": "Must provide before=<UTC ISO> or all=true",
                 "error_code": "VALIDATION_ERROR",

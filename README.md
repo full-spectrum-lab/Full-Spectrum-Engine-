@@ -1,11 +1,11 @@
 # Full Spectrum Engine
 
-> **v0.7.0-alpha (Industry CASE Pack)** — 全频谱协议的本地优先可运行仿真引擎
+> **v0.7.2-alpha (Release Quality Cleanup)** — 全频谱协议的本地优先可运行仿真引擎
 
 [![License](https://img.shields.io/badge/License-Mulan%20PSL%20v2%20%2F%20Apache%202.0-blue)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10+-green)](https://www.python.org/)
-[![Status](https://img.shields.io/badge/Status-v0.7.0%20Alpha-orange)](#)
-[![Tests](https://img.shields.io/badge/Tests-123%20passed-brightgreen)](#)
+[![Status](https://img.shields.io/badge/Status-v0.7.2%20Alpha-orange)](#)
+[![Tests](https://img.shields.io/badge/Tests-125%20passed-brightgreen)](#)
 
 Full Spectrum Engine 是全频谱协议的本地优先可运行仿真引擎，用于将 AI 行为、知识源冲突、风险显影、审计留痕与 ESS-lite 路径推演转化为可测试、可复现、可导出的结构化记录。
 
@@ -52,6 +52,12 @@ pip install -e ".[api]"
 python -m src.api.server
 # API docs at http://127.0.0.1:8000/docs
 ```
+
+### Current Release Boundary
+
+v0.7.2-alpha is a release-quality cleanup over the v0.7 industry CASE pack. It keeps the current L2 / organ-level engine scope stable, fixes API deprecation usage under the project code, aligns version metadata, and improves public-facing documentation.
+
+It does **not** add the full four-layer recursive architecture yet. Cell Manifest, organization-level aggregation, protocol-network interoperability, complete DreamBrain, and Frequency Economy settlement remain planned future work.
 
 ### Design Principles
 
@@ -250,6 +256,7 @@ ls test-records/2026-07-04-v0.3-candidate/
 - [x] v0.5.0-alpha — REST API 薄封装，FastAPI，本地优先
 - [x] v0.6.0-alpha — SQLite 持久化 + 审计查询 API + retention / cleanup 机制
 - [x] v0.7.0-alpha — 行业 CASE 包与验证套件：物流适配器 + 4 主 CASE（电商质检/物流质检/电商审计/物流审计）+ RiskVector 方案B + MiniHub 三轮测试通过
+- [x] v0.7.2-alpha — 发布质量清理：版本元信息统一、API 422 弃用常量修复、测试 125 passed、README 边界说明
 - [ ] v1.0-beta — 可公开推荐试用版
 
 v0.7 已完成四个主 CASE 的第一阶段验证：

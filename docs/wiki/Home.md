@@ -13,6 +13,7 @@
 | v0.5.0-alpha | ✅ 已封板发布 |
 | v0.6.0-alpha | ✅ 已封板发布 |
 | **v0.7.0-alpha** | **✅ 已封板发布** (tag v0.7.0-alpha, Release ID: 736072, main commit 6398490, MiniHub rc1→rc2→rc3 三轮闭环) |
+| **v0.7.2-alpha** | **🧹 发布质量清理中**：版本元信息统一、API 422 弃用常量修复、测试 125 passed / 1 warning |
 | v1.0-beta | 待规划 |
 
 ## 文档索引
