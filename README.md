@@ -252,7 +252,7 @@ ls test-records/2026-07-04-v0.3-candidate/
 - [x] v0.7.0-alpha — 行业 CASE 包与验证套件：物流适配器 + 4 主 CASE（电商质检/物流质检/电商审计/物流审计）+ RiskVector 方案B + MiniHub 三轮测试通过
 - [ ] v1.0-beta — 可公开推荐试用版
 
-v0.7 将优先聚焦四个主 CASE：
+v0.7 已完成四个主 CASE 的第一阶段验证：
 - CASE002：电商 AI 客服质检与系统优化样例
 - CASE005：电商 AI 客服知识源冲突审计样例
 - CASE006：物流 AI 客服知识源冲突审计样例

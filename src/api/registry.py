@@ -81,6 +81,14 @@ def _init_default_adapters():
     except Exception as e:
         logger.error(f"Failed to register EcommerceCustomerServiceAdapter: {e}")
 
+    try:
+        from ..adapters.logistics_adapter import LogisticsAdapter
+        _registry.register(LogisticsAdapter)
+    except ImportError as e:
+        logger.error(f"Failed to import LogisticsAdapter: {e}")
+    except Exception as e:
+        logger.error(f"Failed to register LogisticsAdapter: {e}")
+
 
 # 模块加载时自动初始化默认适配器
 _init_default_adapters()

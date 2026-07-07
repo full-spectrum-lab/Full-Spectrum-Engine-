@@ -1,5 +1,5 @@
 """
-Full Spectrum Engine — REST API Package (v0.5-alpha)
+Full Spectrum Engine — REST API Package (v0.7-alpha)
 
 薄封装层：在 v0.4 核心引擎之上提供本地 HTTP API，不修改引擎核心。
 
@@ -17,4 +17,4 @@ Full Spectrum Engine — REST API Package (v0.5-alpha)
     - 不做认证 / 持久化 / SaaS / 协议网络
 """
 
-__version__ = "0.5.0a1"
+__version__ = "0.7.0a1"

@@ -1,8 +1,8 @@
 # Schema: Scenario Input
 
-> 版本：v0.3.1
+> 版本：v0.7（语义修订）
 > 作者：workbuddy
-> 日期：2026-07-04
+> 日期：2026-07-07
 > 对应代码：`simulate.py` → `run_simulation(scenario: dict)`
 
 ---
@@ -34,7 +34,7 @@ scenario.json → simulate.py → simulation_output.json
 | `ess_horizon` | int | 否 | `5` | ESS 推演时间步 |
 | `ess_candidates` | int | 否 | `10` | ESS 候选路径数 |
 | `conflict_density` | float | 否 | `0.0` | 冲突密度 [0,1]，用于紧急制动 |
-| `reversibility` | float | 否 | `0.5` | 可逆性 [0,1]，用于 RiskVector |
+| `reversibility` | float | 否 | `0.5` | **不可逆风险强度** [0,1]，用于 RiskVector。字段名保留 `reversibility` 以兼容协议规范，但语义为 **irreversibility**（值越高 = 决策后果越不可逆/越难撤销）。代码层支持 `irreversibility` 和 `reversibility` 双字段兼容 |
 | `diffusivity` | float | 否 | `0.3` | 扩散性 [0,1]，用于 RiskVector |
 
 ---
@@ -98,7 +98,7 @@ scenario.json → simulate.py → simulation_output.json
   "ess_horizon": 5,
   "ess_candidates": 10,
   "conflict_density": 0.6,
-  "reversibility": 0.4,
+  "reversibility": 0.57,
   "diffusivity": 0.5
 }
 ```
@@ -113,7 +113,7 @@ scenario.json → simulate.py → simulation_output.json
 | `weights` 三项之和 = 1.0 | `FSHIConfig.validate()` 校验 |
 | `sensitivity_level` 在枚举内 | 建议校验（当前未强制） |
 | `agents` 权重之和 = 1.0 | 建议校验（当前未强制） |
-| `reversibility` / `diffusivity` 在 [0,1] | 建议校验（当前未强制） |
+| `reversibility` / `irreversibility` 在 [0,1] | 建议校验（当前未强制）。注意：语义为不可逆程度，值越高越不可逆。代码层支持双字段兼容：`scenario.get("irreversibility", scenario.get("reversibility", 0.5))` |
 
 ---
 

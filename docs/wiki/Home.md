@@ -1,8 +1,19 @@
 # Full Spectrum Engine Wiki
 
-> **作者：workbuddy** | 更新：2026-07-04
+> **作者：workbuddy** | 更新：2026-07-07
 
 全频谱协议可运行仿真引擎的文档中心。
+
+## 版本状态
+
+| 版本 | 状态 |
+|------|------|
+| v0.3.0-alpha + v0.3.1-alpha | ✅ 已发布 |
+| v0.4.0-alpha | ✅ 已封板发布 (MiniHub 两轮测试通过) |
+| v0.5.0-alpha | ✅ 已封板发布 |
+| v0.6.0-alpha | ✅ 已封板发布 |
+| **v0.7.0-alpha** | **✅ 已封板发布** (tag v0.7.0-alpha, Release ID: 736072, main commit 6398490, MiniHub rc1→rc2→rc3 三轮闭环) |
+| v1.0-beta | 待规划 |
 
 ## 文档索引
 

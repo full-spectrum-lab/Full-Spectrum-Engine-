@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """
-Full Spectrum Engine API — v0.5-alpha 测试套件
+Full Spectrum Engine API — v0.7-alpha 测试套件
 
-30 个新增测试，覆盖：
+30 个原有测试 + 2 个物流适配器新增测试，覆盖：
     - health 端点 (4 tests)
     - evaluate 端点 — 直接模式 + 适配器模式 + 错误处理 (12 tests)
     - runestone 端点 — 创建 + 校验 (6 tests)
     - decisions 端点 — 查询 + 404 (3 tests)
     - CORS / headers / 安全 (5 tests)
+    - 物流适配器 API 注册 + 评估 (2 tests, v0.7 新增)
 
-加上 v0.4 回归测试 38 个，总计 68 个测试。
+加上 v0.4 回归测试 38 个 + v0.7 适配器测试 7 个，总计 125 个测试。
 
 约束验证：
     E-06: API body 严格兼容 CLI 输出 (P1-1)
@@ -434,6 +435,39 @@ class TestCorsAndHeaders(unittest.TestCase):
         """E-30: X-Production-Ready header 始终为 false（P1-1）"""
         resp = self.client.get("/api/v1/health")
         self.assertEqual(resp.headers.get("x-production-ready"), "false")
+
+
+class TestLogisticsAdapterAPI(unittest.TestCase):
+    """LGS-API-01~02: 物流适配器 API 层测试 (v0.7 新增)"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.app = _create_test_app()
+        cls.client = TestClient(cls.app)
+        with open(os.path.join(_PROJECT_ROOT, "examples", "metrics_logistics_conflict.json"), encoding="utf-8") as f:
+            cls.logistics_metrics = json.load(f)["metrics"]
+
+    def test_health_returns_logistics_adapter(self):
+        """LGS-API-01: health 返回 logistics_customer_service 适配器"""
+        data = self.client.get("/api/v1/health").json()
+        self.assertIn("logistics_customer_service", data["registered_adapters"],
+                      "LogisticsAdapter must be registered in API")
+
+    def test_evaluate_logistics_adapter_mode_returns_200(self):
+        """LGS-API-02: 物流适配器模式 evaluate 返回 200"""
+        resp = self.client.post("/api/v1/evaluate", json={
+            "industry": "logistics_customer_service",
+            "metrics": self.logistics_metrics,
+            "seed": 42
+        })
+        self.assertEqual(resp.status_code, 200)
+        data = resp.json()
+        self.assertIn("fshi", data)
+        self.assertIn("runestone", data)
+        # 物流适配器 irreversibility=0.85（冷链），应出现在 RiskVector 中
+        rv = data.get("risk_vector", {})
+        self.assertEqual(rv.get("reversibility"), 0.85,
+                         "LogisticsAdapter irreversibility=0.85 must appear as reversibility field")
 
 
 if __name__ == "__main__":

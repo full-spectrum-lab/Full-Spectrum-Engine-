@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Full Spectrum Engine API — 路由定义 (v0.6-alpha)
+Full Spectrum Engine API — 路由定义 (v0.7-alpha)
 
 8 个端点：
     GET    /api/v1/health                    — 健康检查（增强：storage metadata）
@@ -47,18 +47,19 @@ if _PROJECT_ROOT not in sys.path:
 from simulate import run_simulation  # noqa: E402
 from src.bridge.runestone import Runestone, RiskVector, ReasonField  # noqa: E402
 
-router = APIRouter(prefix="/api/v1", tags=["v0.6-alpha"])
+router = APIRouter(prefix="/api/v1", tags=["v0.7-alpha"])
 
 # API 版本标识
-API_VERSION = "0.6.0a1"
-ENGINE_VERSION = "0.4.0-alpha"
+API_VERSION = "0.7.0a1"
+ENGINE_VERSION = "0.7.0-alpha"
 
 # 风险向量必需字段（与 RiskVector.to_dict() 一致）
+# 注意：reversibility 字段名保留以兼容协议规范，语义为 irreversibility（值越高越不可逆）
 RISK_VECTOR_FIELDS = [
     "survival_impact",
     "trust_impact",
     "meaning_impact",
-    "reversibility",
+    "reversibility",  # 语义为 irreversibility
     "explainability",
     "diffusivity",
     "urgency",
