@@ -33,6 +33,18 @@ StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprec
 
 This warning originates from FastAPI / Starlette TestClient dependency behavior in the local Python environment. It is not caused by Full Spectrum Engine project code and is not treated as a release blocker for v0.7.2-alpha.
 
+## Compatibility Note: `reversibility`
+
+The current engine still preserves the `reversibility` field name in several RiskVector / Runestone outputs for historical compatibility with earlier protocol drafts and sample records.
+
+In the current engine implementation, this field should be interpreted as **irreversibility / rollback difficulty**:
+
+```text
+higher value = harder to reverse = stronger irreversible-risk signal
+```
+
+This release does not rename the field in order to avoid breaking existing tests and samples. A future v1.0-beta migration may introduce an explicit alias or a clearer field name such as `rollback_difficulty`.
+
 ## Explicit Non-Goals
 
 v0.7.2-alpha does not implement:
@@ -53,4 +65,3 @@ v0.7.2-alpha does not implement:
 3. Introduce minimal `canonical_context.schema.json`.
 4. Introduce minimal `layer_profile.schema.json`.
 5. Start Cell Manifest design after v1.0-beta boundary is stable.
-

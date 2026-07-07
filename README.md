@@ -47,7 +47,7 @@ python simulate.py --config examples/scenario_refund_conflict.json --seed 42
 # Run tests
 python -m pytest tests -v
 
-# Start REST API server (v0.6)
+# Start REST API server (local-first, v0.7.2-alpha)
 pip install -e ".[api]"
 python -m src.api.server
 # API docs at http://127.0.0.1:8000/docs
@@ -298,9 +298,9 @@ scenario = adapter.to_scenario(metrics, simulation_id="CASE005_DEMO")
 result = run_simulation(scenario, seed=42)
 ```
 
-### REST API（v0.6-alpha）
+### REST API（local-first, v0.7.2-alpha）
 
-v0.6 在 v0.5 REST API 基础上增加 SQLite 持久化与审计查询能力。API 仍然是本地优先开发接口，不是生产服务。
+v0.7.2-alpha 沿用 v0.6 引入的 REST API、SQLite 持久化与审计查询能力。本版本只做发布质量清理与公开预览边界说明，API 仍然是本地优先开发接口，不是生产服务。
 
 ```bash
 # 安装 API 依赖

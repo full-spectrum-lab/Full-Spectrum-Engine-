@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Full Spectrum Engine API — 服务器工厂与启动入口 (v0.6-alpha)
+Full Spectrum Engine API — 服务器工厂与启动入口 (v0.7.2-alpha)
 
 设计原则：
     - create_app() 工厂函数，seed 在此处初始化（千问B：不在路由中改变全局状态）
@@ -123,7 +123,7 @@ def create_app(
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Full Spectrum Engine v0.6-alpha API Server",
+        description="Full Spectrum Engine v0.7.2-alpha API Server",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 示例:
@@ -193,7 +193,7 @@ def main():
     # 启动日志 (v0.6 增强)
     print(
         f"\n"
-        f"Full Spectrum Engine v0.6-alpha API Server\n"
+        f"Full Spectrum Engine v0.7.2-alpha API Server\n"
         f"Running at http://{args.host}:{args.port}\n"
         f"Docs: http://{args.host}:{args.port}/docs\n"
         f"Database: {os.path.abspath(args.db_path)}\n"
