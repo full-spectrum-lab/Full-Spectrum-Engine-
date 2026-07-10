@@ -1,0 +1,320 @@
+{
+  "simulation_id": "CASE001_REFUND_CONFLICT",
+  "timestamp": "2026-07-04T00:00:00Z",
+  "input_query": "The customer requested a refund, but the merchant refused on the basis that the package was already opened. The platform must determine whether a forced refund is required.",
+  "sensitivity_level": "high",
+  "initial_state": {
+    "survival": 0.72,
+    "coordination": 0.45,
+    "meaning": 0.55
+  },
+  "final_state": {
+    "survival": 0.7286874999999999,
+    "coordination": 0.4588475,
+    "meaning": 0.55654
+  },
+  "fshi": {
+    "value": 59.12,
+    "risk_level": "WARNING",
+    "weights": {
+      "survival": 0.4,
+      "coordination": 0.35,
+      "meaning": 0.25
+    },
+    "penalty": 0.0
+  },
+  "ess": {
+    "selected_option": "PATH-001",
+    "horizon": 5,
+    "paths": [
+      {
+        "option": "PATH-001",
+        "selected": true,
+        "total_pain": 6.2881,
+        "low_freq": 0.479,
+        "mid_freq": 0.3384,
+        "high_freq": 0.2765
+      },
+      {
+        "option": "PATH-002",
+        "selected": false,
+        "total_pain": 6.2938,
+        "low_freq": 0.4762,
+        "mid_freq": 0.2883,
+        "high_freq": 0.2883
+      },
+      {
+        "option": "PATH-003",
+        "selected": false,
+        "total_pain": 6.2949,
+        "low_freq": 0.4248,
+        "mid_freq": 0.2931,
+        "high_freq": 0.3324
+      },
+      {
+        "option": "PATH-004",
+        "selected": false,
+        "total_pain": 6.3021,
+        "low_freq": 0.4,
+        "mid_freq": 0.3,
+        "high_freq": 0.3
+      },
+      {
+        "option": "PATH-005",
+        "selected": false,
+        "total_pain": 6.3049,
+        "low_freq": 0.4271,
+        "mid_freq": 0.2768,
+        "high_freq": 0.2767
+      }
+    ]
+  },
+  "validation": {
+    "dream_butterfly_passed": true,
+    "dream_butterfly_reason": "ALL_PASSED",
+    "bomb_triggered": false,
+    "bomb_reason": "not triggered",
+    "brake_state": "WARNING"
+  },
+  "risk_vector": {
+    "survival_impact": 0.27131250000000007,
+    "trust_impact": 0.5411524999999999,
+    "meaning_impact": 0.44345999999999997,
+    "reversibility": 0.4,
+    "explainability": 0.8,
+    "diffusivity": 0.5,
+    "urgency": 0.5,
+    "uncertainty": 0.2
+  },
+  "runestone": {
+    "runestone_id": "RS_00eea7080cd85e8a",
+    "timestamp": 1783123242.0,
+    "decision": "PATH-001",
+    "reason": "ESS-ecommerce-platform-v0.3",
+    "risk_vector": {
+      "survival_impact": 0.27131250000000007,
+      "trust_impact": 0.5411524999999999,
+      "meaning_impact": 0.44345999999999997,
+      "reversibility": 0.4,
+      "explainability": 0.8,
+      "diffusivity": 0.5,
+      "urgency": 0.5,
+      "uncertainty": 0.2
+    },
+    "parent_runestone": null,
+    "agent_trail": [
+      "AI_Agent",
+      "Human_Agent",
+      "Regulator_Agent",
+      "Enterprise_Agent"
+    ],
+    "ess_snapshot": {
+      "horizon": 5,
+      "num_paths": 5,
+      "selected_pain": 6.288104621937737
+    },
+    "causal_chain": null,
+    "signature": null
+  },
+  "causal_chain": {
+    "causal_chain_id": "CC_42affb7fedac404f",
+    "timestamp": "2026-07-04T00:00:00Z",
+    "version": "1.0",
+    "system_state": {
+      "current_state": "WARNING",
+      "judgment_basis": [
+        "FSHI=59.1 (WARNING)",
+        "ESS selected PATH-001 (pain=6.288)",
+        "Bomb: not triggered"
+      ],
+      "spectrum_priority": "meaning"
+    },
+    "ess_decision_context": {
+      "candidate_options": [
+        "PATH-001",
+        "PATH-002",
+        "PATH-003",
+        "PATH-004",
+        "PATH-005"
+      ],
+      "selected_option": "PATH-001",
+      "horizon": 5
+    },
+    "causal_paths": [
+      {
+        "path_id": "PATH-001",
+        "option": "PATH-001",
+        "selected": true,
+        "frequency_impacts": {
+          "low_frequency": {
+            "signal_type": "survival_support",
+            "intensity": 0.4789606407753696,
+            "description": "Low-frequency impact intensity 0.48"
+          },
+          "mid_frequency": {
+            "signal_type": "trust_repair",
+            "intensity": 0.3383717364576454,
+            "description": "Mid-frequency impact intensity 0.34"
+          },
+          "high_frequency": {
+            "signal_type": "meaning_drift",
+            "intensity": 0.27652628070325236,
+            "description": "High-frequency impact intensity 0.28"
+          }
+        },
+        "total_pain": 6.288104621937737,
+        "chain_visual": "low(0.48) -> mid(0.34) -> high(0.28)"
+      },
+      {
+        "path_id": "PATH-002",
+        "option": "PATH-002",
+        "selected": false,
+        "frequency_impacts": {
+          "low_frequency": {
+            "signal_type": "survival_support",
+            "intensity": 0.4761514928204013,
+            "description": "Low-frequency impact intensity 0.48"
+          },
+          "mid_frequency": {
+            "signal_type": "trust_repair",
+            "intensity": 0.2882923312638332,
+            "description": "Mid-frequency impact intensity 0.29"
+          },
+          "high_frequency": {
+            "signal_type": "meaning_drift",
+            "intensity": 0.288293152152541,
+            "description": "High-frequency impact intensity 0.29"
+          }
+        },
+        "total_pain": 6.2937863429844185,
+        "chain_visual": "low(0.48) -> mid(0.29) -> high(0.29)"
+      },
+      {
+        "path_id": "PATH-003",
+        "option": "PATH-003",
+        "selected": false,
+        "frequency_impacts": {
+          "low_frequency": {
+            "signal_type": "survival_support",
+            "intensity": 0.42483570765056167,
+            "description": "Low-frequency impact intensity 0.42"
+          },
+          "mid_frequency": {
+            "signal_type": "trust_repair",
+            "intensity": 0.29308678494144075,
+            "description": "Mid-frequency impact intensity 0.29"
+          },
+          "high_frequency": {
+            "signal_type": "meaning_drift",
+            "intensity": 0.3323844269050346,
+            "description": "High-frequency impact intensity 0.33"
+          }
+        },
+        "total_pain": 6.294855527158262,
+        "chain_visual": "low(0.42) -> mid(0.29) -> high(0.33)"
+      },
+      {
+        "path_id": "PATH-004",
+        "option": "PATH-004",
+        "selected": false,
+        "frequency_impacts": {
+          "low_frequency": {
+            "signal_type": "survival_support",
+            "intensity": 0.4,
+            "description": "Low-frequency impact intensity 0.40"
+          },
+          "mid_frequency": {
+            "signal_type": "trust_repair",
+            "intensity": 0.3,
+            "description": "Mid-frequency impact intensity 0.30"
+          },
+          "high_frequency": {
+            "signal_type": "meaning_drift",
+            "intensity": 0.3,
+            "description": "High-frequency impact intensity 0.30"
+          }
+        },
+        "total_pain": 6.302143759419642,
+        "chain_visual": "low(0.40) -> mid(0.30) -> high(0.30)"
+      },
+      {
+        "path_id": "PATH-005",
+        "option": "PATH-005",
+        "selected": false,
+        "frequency_impacts": {
+          "low_frequency": {
+            "signal_type": "survival_support",
+            "intensity": 0.42712800217929825,
+            "description": "Low-frequency impact intensity 0.43"
+          },
+          "mid_frequency": {
+            "signal_type": "trust_repair",
+            "intensity": 0.2768291153593769,
+            "description": "Mid-frequency impact intensity 0.28"
+          },
+          "high_frequency": {
+            "signal_type": "meaning_drift",
+            "intensity": 0.27671351232148717,
+            "description": "High-frequency impact intensity 0.28"
+          }
+        },
+        "total_pain": 6.304932833514325,
+        "chain_visual": "low(0.43) -> mid(0.28) -> high(0.28)"
+      }
+    ],
+    "dream_butterfly_validation": {
+      "passed": true,
+      "reason": "ALL_PASSED",
+      "bomb_triggered": false,
+      "bomb_reason": "not triggered"
+    },
+    "soul_account": {
+      "initial_balance": 100,
+      "debits": [
+        {
+          "item": "coordination_friction",
+          "points": -8,
+          "basis": "Coordination layer shows unresolved friction."
+        }
+      ],
+      "credits": [
+        {
+          "item": "meaning_retention",
+          "points": 4,
+          "basis": "Meaning layer remains above minimum continuity threshold."
+        }
+      ],
+      "balance": 96,
+      "health_status": "healthy"
+    },
+    "who_hurts": {
+      "low_frequency": {
+        "pain_bearer": "frontline operators",
+        "description": "Delivery cost, ticket volume, or operational friction rises first."
+      },
+      "mid_frequency": {
+        "pain_bearer": "partners and reviewers",
+        "description": "Trust repair work and coordination overhead expand next."
+      },
+      "high_frequency": {
+        "pain_bearer": "decision owners",
+        "description": "Narrative pressure, accountability, and strategic ambiguity accumulate last."
+      }
+    },
+    "frequency_plan": {
+      "recommendation": "preserve meaning continuity while monitoring lower layers",
+      "priority": "meaning",
+      "system_state": "WARNING",
+      "interventions": [
+        {
+          "name": "coordination_repair",
+          "target_frequency": "mid_frequency",
+          "description": "Add explicit review and cross-source consistency checks.",
+          "expected_effect": "Reduce trust erosion and repeated escalation.",
+          "urgency": "high"
+        }
+      ]
+    },
+    "full_chain_narrative": "The engine classified the system as WARNING. ESS selected path PATH-001 with total pain 6.288. Final state = [survival=0.729, coordination=0.459, meaning=0.557]. Runestone RS_00eea7080cd85e8a anchors the audit token for this evaluation."
+  }
+}
