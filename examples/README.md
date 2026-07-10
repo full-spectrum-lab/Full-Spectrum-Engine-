@@ -4,6 +4,12 @@
 
 当前样例均为合成数据，不代表任何真实企业、真实用户或真实业务系统。
 
+v0.8 public beta 要求所有核心样例都满足三件事：
+
+1. 能直接运行；
+2. 能通过 `--seed` 复现；
+3. 能和 golden sample 做结构对比。
+
 ---
 
 ## 1. 电商退款冲突
@@ -18,6 +24,7 @@ examples/scenario_refund_conflict.json
 
 ```bash
 python simulate.py --config examples/scenario_refund_conflict.json
+python simulate.py --config examples/scenario_refund_conflict.json --seed 42
 ```
 
 用途：
@@ -40,6 +47,7 @@ examples/scenario_knowledge_conflict.json
 
 ```bash
 python simulate.py --config examples/scenario_knowledge_conflict.json
+python simulate.py --config examples/scenario_knowledge_conflict.json --seed 42
 ```
 
 用途：
@@ -62,7 +70,24 @@ python simulate.py --config examples/scenario_knowledge_conflict.json
 
 ---
 
-## 4. 后续样例方向
+## 4. v0.8 public beta golden sample
+
+当前 public beta 对外保留两组固定样例：
+
+```text
+test-records/v0.8-public-beta/golden_refund_seed42.json
+test-records/v0.8-public-beta/golden_knowledge_seed42.json
+```
+
+推荐验证命令：
+
+```bash
+powershell -ExecutionPolicy Bypass -File scripts/validate-public-beta.ps1
+```
+
+---
+
+## 5. 后续样例方向
 
 建议逐步补充：
 

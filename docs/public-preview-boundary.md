@@ -2,13 +2,13 @@
 
 ## Current Status
 
-`full-spectrum-engine` is currently positioned as a local-first, experimental engine preview.
+`full-spectrum-engine` is currently positioned as a local-first, public beta engine preview.
 
 The right expectation is:
 
 ```text
 Runnable locally
-Testable
+Reproducible with seeds and golden samples
 Auditable at sample level
 Useful for synthetic scenario validation
 Not a production governance platform
@@ -20,6 +20,7 @@ Not a production governance platform
 - produces structured risk outputs
 - generates runestone-style audit records
 - supports reproducible sample runs with seeds
+- preserves golden samples for regression comparison
 - exposes a local REST API for development and testing
 - supports industry adaptation experiments
 
@@ -51,9 +52,10 @@ If you are new to the project, read in this order:
 1. `README.md`
 2. `docs/getting-started-5min.md`
 3. `docs/local-first-engine.md`
-4. `docs/release-v0.7.2-alpha.md`
-5. protocol-side materials in `full-spectrum-ethics`
+4. `docs/v0.8-public-beta-gap-list.md`
+5. `docs/release-v0.8.0-beta.md`
+6. protocol-side materials in `full-spectrum-protocol`
 
 ## 中文说明
 
-当前 public preview 的边界很明确：这是一个可以本地运行、可以验证样例、可以产出结构化风险与审计记录的实验性引擎，但它还不是完整协议网络，也不是生产级企业治理平台。
+当前 public beta 的边界很明确：这是一个可以本地运行、可以固定随机种子复现输出、可以验证样例、可以产出结构化风险与审计记录的实验性引擎，但它还不是完整协议网络，也不是生产级企业治理平台。

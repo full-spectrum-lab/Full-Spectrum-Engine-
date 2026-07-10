@@ -1,13 +1,13 @@
 # Full Spectrum Engine
 
-> **v0.7.2-alpha (Release Quality Cleanup)** — 全频谱协议的本地优先可运行仿真引擎
+> **v0.8.0-beta (Public Beta)** — 全频谱协议的本地优先可运行仿真引擎
 
 [![License](https://img.shields.io/badge/License-Mulan%20PSL%20v2%20%2F%20Apache%202.0-blue)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10+-green)](https://www.python.org/)
-[![Status](https://img.shields.io/badge/Status-v0.7.2%20Alpha-orange)](#)
-[![Tests](https://img.shields.io/badge/Tests-125%20passed-brightgreen)](#)
+[![Status](https://img.shields.io/badge/Status-v0.8%20Public%20Beta-blue)](#)
+[![Tests](https://img.shields.io/badge/Tests-127%20passed-brightgreen)](#)
 
-Full Spectrum Engine 是全频谱协议的本地优先可运行仿真引擎，用于将 AI 行为、知识源冲突、风险显影、审计留痕与 ESS-lite 路径推演转化为可测试、可复现、可导出的结构化记录。
+Full Spectrum Engine 是全频谱协议的本地优先可运行仿真引擎，用于将 AI 行为、知识源冲突、风险显影、审计留痕与 ESS-lite 路径推演转化为可测试、可复现、可解释、可导出的结构化记录。
 
 引擎默认不上传数据、不连接协议网络、不收集企业内容，也不替企业执行最终业务决策。
 
@@ -15,7 +15,7 @@ Full Spectrum Engine 是全频谱协议的本地优先可运行仿真引擎，�
 
 ## English Summary
 
-**Full Spectrum Engine** is a local-first, offline-capable simulation engine for the Full Spectrum Protocol. It converts AI behavior, knowledge-source conflicts, risk signals, audit traces, and optional ESS-lite path simulations into reproducible, testable, and exportable records.
+**Full Spectrum Engine** is a local-first, offline-capable simulation engine for the Full Spectrum Protocol. It converts AI behavior, knowledge-source conflicts, risk signals, audit traces, and optional ESS-lite path simulations into reproducible, testable, explainable, and exportable records.
 
 It is designed for internal AI governance, customer-service risk inspection, auditable decision trails, and protocol-compatible simulation. By default, it does not upload data, does not connect to any protocol network, and does not execute final business decisions on behalf of an enterprise.
 
@@ -31,10 +31,19 @@ It is designed for internal AI governance, customer-service risk inspection, aud
 - **SQLite Persistence (v0.6)**: Local audit storage for decisions and runestones, with query, TTL cleanup, and capacity management
 - **ESS-lite (Optional)**: Internal path-simulation module for non-binding treatment suggestions; it does not replace enterprise final decisions
 
+### Public Beta Promise
+
+v0.8.0-beta aims to be the first public package that is:
+
+- **Runnable** in a few minutes on a local machine
+- **Reproducible** with stable seeded outputs and golden samples
+- **Explainable** through RiskVector, Runestone, and causal-chain outputs
+- **Bounded** by clear non-goals and local-first data discipline
+
 ### Quick Start
 
 ```bash
-git clone https://gitee.com/full-spectrum/full-spectrum-engine.git
+git clone https://github.com/full-spectrum-lab/full-spectrum-engine.git
 cd full-spectrum-engine
 pip install -r requirements.txt
 
@@ -44,10 +53,13 @@ python simulate.py --config examples/scenario_refund_conflict.json
 # Reproducible output with seed
 python simulate.py --config examples/scenario_refund_conflict.json --seed 42
 
+# Validate public beta contract surface
+powershell -ExecutionPolicy Bypass -File scripts/validate-public-beta.ps1
+
 # Run tests
 python -m pytest tests -v
 
-# Start REST API server (local-first, v0.7.2-alpha)
+# Start REST API server (local-first, v0.8.0-beta)
 pip install -e ".[api]"
 python -m src.api.server
 # API docs at http://127.0.0.1:8000/docs
@@ -55,7 +67,7 @@ python -m src.api.server
 
 ### Current Release Boundary
 
-v0.7.2-alpha is a release-quality cleanup over the v0.7 industry CASE pack. It keeps the current L2 / organ-level engine scope stable, fixes API deprecation usage under the project code, aligns version metadata, and improves public-facing documentation.
+v0.8.0-beta is a public beta closure over the v0.7.x alpha line. It keeps the current L2 / organ-level engine scope stable, upgrades seeded reproducibility into golden-sample validation, and tightens the first-run public experience.
 
 It does **not** add the full four-layer recursive architecture yet. Cell Manifest, organization-level aggregation, protocol-network interoperability, complete DreamBrain, and Frequency Economy settlement remain planned future work.
 
@@ -71,9 +83,21 @@ It does **not** add the full four-layer recursive architecture yet. Cell Manifes
 
 | Repository | Role | Platform |
 |------------|------|----------|
-| `full-spectrum-ethics` | Protocol specification (RFC, Schema, examples) | [GitHub](https://github.com/blackswan-ai-immunity/full-spectrum-ethics) / [Gitee](https://gitee.com/full-spectrum/full-spectrum-ethics) |
-| **`full-spectrum-engine`** | **Runnable engine (this repo)** | [Gitee](https://gitee.com/full-spectrum/full-spectrum-engine) |
+| `full-spectrum-protocol` | Protocol specification (RFC, Schema, examples) | [GitHub](https://github.com/full-spectrum-lab/full-spectrum-protocol) |
+| **`full-spectrum-engine`** | **Runnable engine (this repo)** | [GitHub](https://github.com/full-spectrum-lab/full-spectrum-engine) / [Gitee](https://gitee.com/full-spectrum/full-spectrum-engine) |
+| `full-spectrum-commons` | Commons, ecosystem notes, cross-repo public context | [GitHub](https://github.com/full-spectrum-lab/full-spectrum-commons) |
 | `qpp` | Project control center (Wiki, roadmap, requirements) | [Gitee Wiki](https://gitee.com/full-spectrum/qpp/wikis/Home) |
+
+### Public Beta Reading Path
+
+If you are evaluating the engine for the first time, read in this order:
+
+1. [5-minute quick start](docs/getting-started-5min.md)
+2. [Examples overview](examples/README.md)
+3. [Public preview boundary](docs/public-preview-boundary.md)
+4. [v0.8 public beta gap list](docs/v0.8-public-beta-gap-list.md)
+5. [Release notes: v0.8.0-beta](docs/release-v0.8.0-beta.md)
+6. [Test records and golden samples](test-records/README.md)
 
 ### License
 
@@ -103,18 +127,19 @@ ESS-lite 是 Engine 内部的可选路径推演模块，用于在风险已经被
 
 | 仓库 | 定位 | 平台 |
 |------|------|------|
-| `full-spectrum-ethics` | 公开协议规范层（RFC、Schema、示例） | [GitHub](https://github.com/blackswan-ai-immunity/full-spectrum-ethics) / [Gitee](https://gitee.com/full-spectrum/full-spectrum-ethics) |
-| **`full-spectrum-engine`** | **可运行引擎层（本仓库）** | [Gitee](https://gitee.com/full-spectrum/full-spectrum-engine) |
+| `full-spectrum-protocol` | 公开协议规范层（RFC、Schema、示例） | [GitHub](https://github.com/full-spectrum-lab/full-spectrum-protocol) |
+| **`full-spectrum-engine`** | **可运行引擎层（本仓库）** | [GitHub](https://github.com/full-spectrum-lab/full-spectrum-engine) / [Gitee](https://gitee.com/full-spectrum/full-spectrum-engine) |
+| `full-spectrum-commons` | 公开说明层（生态介绍、公共边界、跨仓库入口） | [GitHub](https://github.com/full-spectrum-lab/full-spectrum-commons) |
 | `qpp` | 项目总控台（Wiki、路线图、需求草稿） | [Gitee Wiki](https://gitee.com/full-spectrum/qpp/wikis/Home) |
 
-ethics 仓库定义"协议应该是什么样"，engine 仓库实现"协议跑起来是什么样"。
+protocol 仓库定义“协议应该是什么样”，engine 仓库实现“协议跑起来是什么样”。
 
 ## 快速开始
 
 ### 安装
 
 ```bash
-git clone https://gitee.com/full-spectrum/full-spectrum-engine.git
+git clone https://github.com/full-spectrum-lab/full-spectrum-engine.git
 cd full-spectrum-engine
 pip install -r requirements.txt
 ```
@@ -127,6 +152,9 @@ python simulate.py --config examples/scenario_refund_conflict.json
 
 # 生成可复现输出，用于 golden sample / CI
 python simulate.py --config examples/scenario_refund_conflict.json --seed 42
+
+# 一键校验 public beta 收口面
+powershell -ExecutionPolicy Bypass -File scripts/validate-public-beta.ps1
 
 # 直接运行单元测试
 python -m pytest tests -v
@@ -167,6 +195,8 @@ for p in result.paths:
 - [Local-First Engine：企业内部引擎层说明](docs/local-first-engine.md)
 - [Examples 说明](examples/README.md)
 - [Public Preview Boundary](docs/public-preview-boundary.md)
+- [v0.8 Public Beta Gap List](docs/v0.8-public-beta-gap-list.md)
+- [v0.8 Release Notes](docs/release-v0.8.0-beta.md)
 - [Test Records 说明](test-records/README.md)
 
 ## 模块架构

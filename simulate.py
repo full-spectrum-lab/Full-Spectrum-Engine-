@@ -293,10 +293,10 @@ def main():
     try:
         scenario = load_scenario(args.config)
     except FileNotFoundError:
-        print(f"Error: 配置文件不存在: {args.config}", file=sys.stderr)
+        print(f"Error: config file not found: {args.config}", file=sys.stderr)
         sys.exit(1)
     except json.JSONDecodeError as e:
-        print(f"Error: JSON 解析失败: {e}", file=sys.stderr)
+        print(f"Error: failed to parse JSON: {e}", file=sys.stderr)
         sys.exit(1)
 
     # 运行仿真
@@ -308,7 +308,7 @@ def main():
     if args.output:
         with open(args.output, "w", encoding="utf-8") as f:
             f.write(output_json)
-        print(f"结果已写入: {args.output}", file=sys.stderr)
+        print(f"Output written to: {args.output}", file=sys.stderr)
     else:
         print(output_json)
 

@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "full-spectrum-engine"
-version = "0.7.2a1"
-description = "Full Spectrum Protocol — 可运行仿真引擎 (v0.7.2-alpha release-quality cleanup)"
+version = "0.8.0b1"
+description = "Full Spectrum Protocol — 可运行仿真引擎 (v0.8.0-beta public beta)"
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.24.0"]
 license = {text = "Mulan PSL v2 / Apache 2.0 (dual license)"}
@@ -14,7 +14,7 @@ authors = [
 ]
 keywords = ["full-spectrum", "FSHI", "AI safety", "governance", "simulation", "multi-agent"]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
     "Intended Audience :: Science/Research",
     "License :: OSI Approved :: Apache Software License",
@@ -34,10 +34,12 @@ api = [
 ]
 
 [project.urls]
-Homepage = "https://gitee.com/full-spectrum/full-spectrum-engine"
-Documentation = "https://gitee.com/full-spectrum/full-spectrum-engine/wikis/Home"
-Repository = "https://gitee.com/full-spectrum/full-spectrum-engine"
-"Protocol Spec" = "https://github.com/blackswan-ai-immunity/full-spectrum-ethics"
+Homepage = "https://github.com/full-spectrum-lab/full-spectrum-engine"
+Documentation = "https://github.com/full-spectrum-lab/full-spectrum-engine"
+Repository = "https://github.com/full-spectrum-lab/full-spectrum-engine"
+"Development Source" = "https://gitee.com/full-spectrum/full-spectrum-engine"
+"Protocol Spec" = "https://github.com/full-spectrum-lab/full-spectrum-protocol"
+"Commons" = "https://github.com/full-spectrum-lab/full-spectrum-commons"
 "QPP Wiki" = "https://gitee.com/full-spectrum/qpp/wikis/Home"
 
 [tool.setuptools.packages.find]

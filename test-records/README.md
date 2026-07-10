@@ -10,6 +10,7 @@
 
 ```text
 test-records/2026-07-04-v0.3-candidate/
+test-records/v0.8-public-beta/
 ```
 
 包含：
@@ -28,6 +29,12 @@ golden_knowledge_seed42.json
 ```
 
 是通过 `--seed 42` 生成的可复现输出，用于检查后续版本是否破坏主输出结构。
+
+v0.8 public beta 额外要求：
+
+- 固定场景 + 固定 seed 产出必须稳定；
+- golden sample 必须可以被自动脚本校验；
+- 测试记录既能给人看，也能给 CI / 镜像同步看。
 
 ---
 
@@ -64,6 +71,11 @@ python simulate.py --config examples/scenario_refund_conflict.json --output test
 python simulate.py --config examples/scenario_knowledge_conflict.json --output test-records/2026-07-04-v0.3-candidate/simulate_knowledge_conflict.json
 python simulate.py --config examples/scenario_refund_conflict.json --seed 42 --output test-records/2026-07-04-v0.3-candidate/golden_refund_seed42.json
 python simulate.py --config examples/scenario_knowledge_conflict.json --seed 42 --output test-records/2026-07-04-v0.3-candidate/golden_knowledge_seed42.json
+
+# v0.8 public beta
+python simulate.py --config examples/scenario_refund_conflict.json --seed 42 --output test-records/v0.8-public-beta/golden_refund_seed42.json
+python simulate.py --config examples/scenario_knowledge_conflict.json --seed 42 --output test-records/v0.8-public-beta/golden_knowledge_seed42.json
+powershell -ExecutionPolicy Bypass -File scripts/validate-public-beta.ps1
 ```
 
 ---
