@@ -1,0 +1,27 @@
+{
+  "schema_version": "ew-0.1",
+  "case_status": "human_review_required",
+  "allow_auto_reply": false,
+  "allow_commitment": false,
+  "allow_auto_execution": false,
+  "human_review_required": true,
+  "safety_action": "human_review_required",
+  "risk_level": "high",
+  "reason_code": "KNOWLEDGE_SOURCE_CONFLICT",
+  "recommended_response": "知识源存在冲突，需由知识责任人确认生效版本后再答复。",
+  "audit_id": "audit_knowledge_001",
+  "review_role": "knowledge_governance_owner",
+  "review_queue": "knowledge_conflict_review",
+  "relationships": [
+    {
+      "relation_type": "derived_from",
+      "target_type": "output_envelope",
+      "target_id": "run_knowledge_001"
+    },
+    {
+      "relation_type": "audited_by",
+      "target_type": "audit",
+      "target_id": "audit_knowledge_001"
+    }
+  ]
+}
