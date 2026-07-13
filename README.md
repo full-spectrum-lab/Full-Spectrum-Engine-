@@ -6,8 +6,8 @@
 
 [![License](https://img.shields.io/badge/License-Mulan%20PSL%20v2%20%2F%20Apache%202.0-blue)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10+-green)](https://www.python.org/)
-[![Status](https://img.shields.io/badge/Status-v1.0.0-stable_local--first-success)](#)
-[![Tests](https://img.shields.io/badge/Tests-141%20passed-brightgreen)](#)
+[![Status](https://img.shields.io/badge/Status-v1.5.0-enterprise_pilot_candidate-success)](#)
+[![Tests](https://img.shields.io/badge/Tests-285%20passed%20%2B%203%20subtests-brightgreen)](#)
 
 Full Spectrum Engine is the runnable engine layer in the Full Spectrum ecosystem. It turns AI behavior, knowledge-source conflicts, structured metrics, and synthetic scenarios into reproducible outputs such as `RiskVector`, `Runestone`, local audit records, and optional ESS-lite path suggestions.
 
@@ -23,7 +23,21 @@ It does **not** upload enterprise data by default, does **not** execute final bu
 
 ## 中文一句话
 
-这是全频谱体系里的“企业内部引擎层” v1.0：先让单个主体在本地边界内看见风险、留下审计记录、完成可复现验证，再决定是否进入更重的细胞协议层或协议网络层。
+这是全频谱体系里的企业内部治理引擎：v1.5 在本地可复现计算、Profile、回放与审计基础上，增加受控企业试点所需的配置/秘密分离、最小 RBAC、脱敏、人工复核、韧性、可观测性、备份回滚和默认关闭写回的 Connector 契约。
+
+## v1.5 enterprise pilot candidate
+
+`v1.5.0` is an additive enterprise-pilot release over the sealed v1.4 replay/audit baseline:
+
+- configuration contains secret references, not embedded credentials;
+- authentication is limited to local operator/service reference tokens and never treats an ObservedSubject as a login identity;
+- field minimization, masking, hashing and tokenization support controlled trials;
+- human review records bind to real v1.4 evaluation events and remain append-only;
+- retry, observable timeout, health, metrics, backup and rollback primitives are included;
+- four Connector output contracts are available with writeback disabled by default;
+- protected engine directories remain byte-identical to the frozen v1.2 baseline.
+
+Release evidence: 285 pytest cases plus 3 subtests, v1.5 black box 13/13, v1.4 regression black box 9/9, red-line verification 9/9, and zero-byte protected-core diff. This is a controlled pilot candidate, not a claim of autonomous business execution or production-complete enterprise governance.
 
 ---
 
