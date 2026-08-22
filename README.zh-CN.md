@@ -1,7 +1,7 @@
 # Full Spectrum Engine
 
 - 创建时间：2026-07-16 17:35
-- 最后更新时间：2026-08-23 04:51
+- 最后更新时间：2026-08-23 05:05
 - 时区：北京时间（UTC+8）
 
 [![全频谱三层入口与三大核心组件](https://github.com/full-spectrum-lab/full-spectrum-commons/blob/main/diagrams/architecture/three-entry-three-core-components-zh-v10.png?raw=1)](https://github.com/full-spectrum-lab/full-spectrum-commons/blob/main/docs/three-entry-three-core-components.md)
