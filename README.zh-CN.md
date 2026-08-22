@@ -1,5 +1,9 @@
 # Full Spectrum Engine
 
+- 创建时间：2026-07-16 17:35
+- 最后更新时间：2026-08-23 04:51
+- 时区：北京时间（UTC+8）
+
 [![全频谱三层入口与三大核心组件](https://github.com/full-spectrum-lab/full-spectrum-commons/blob/main/diagrams/architecture/three-entry-three-core-components-zh-v10.png?raw=1)](https://github.com/full-spectrum-lab/full-spectrum-commons/blob/main/docs/three-entry-three-core-components.md)
 
 **Engine 在体系中的位置：** Protocol 定义主体与治理契约，Engine 生成确定性分析和证据，Observer 将结果连接到本地观察、回放与人工复核。Engine 不替企业执行最终业务或生产动作。

@@ -1,5 +1,9 @@
 # Full Spectrum Engine
 
+- Created at: 2026-07-08 17:56
+- Last updated at: 2026-08-23 04:51
+- Time zone: Beijing time (UTC+8)
+
 [English](README.md) · [简体中文](README.zh-CN.md)
 
 [![Three entries and three core components](https://github.com/full-spectrum-lab/full-spectrum-commons/blob/main/diagrams/architecture/three-entry-three-core-components-zh-v10.png?raw=1)](https://github.com/full-spectrum-lab/full-spectrum-commons/blob/main/docs/three-entry-three-core-components.md)

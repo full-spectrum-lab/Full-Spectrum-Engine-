@@ -4,6 +4,9 @@
 - **版本：** 1.0-public-review
 - **状态：** Research Navigation / NON_NORMATIVE / PUBLIC_REVIEW
 - **作者：** 高桂兰
+- 创建时间：2026-08-23 04:42
+- 最后更新时间：2026-08-23 04:51
+- 时区：北京时间（UTC+8）
 - **公开审阅稿整理日期：** 2026-08-23
 - **历史档案锚点：** QPP Wiki `7a58ccec57e37ed88150384ebf5e9fec56c5a607`
 - **Engine Wiki 证据锚点：** `a4886355d4fef18c502c0e7ccf71a12b9b8c9296`
