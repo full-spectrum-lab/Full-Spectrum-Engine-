@@ -1,5 +1,9 @@
 # Full Spectrum Engine
 
+- 创建时间：2026-07-16 17:35
+- 最后更新时间：2026-08-23 05:12
+- 时区：北京时间（UTC+8）
+
 [![全频谱体系总图](https://github.com/full-spectrum-lab/full-spectrum-commons/blob/main/diagrams/product-views/full-spectrum-system-master-map-zh-v01.png?raw=1)](https://github.com/full-spectrum-lab/full-spectrum-commons/blob/main/docs/start-from-your-question.zh-CN.md)
 
 [从你的问题开始](https://github.com/full-spectrum-lab/full-spectrum-commons/blob/main/docs/start-from-your-question.zh-CN.md) · [四条可独立使用的工程轨道](https://github.com/full-spectrum-lab/full-spectrum-commons/blob/main/docs/four-independent-engineering-tracks.md)
@@ -72,6 +76,8 @@ python -m src.governance_chain validate out/governance_chain
 
 ## 推荐阅读
 
+- [从数学语义到 Engine Gen-1：演进导航图](docs/architecture/mathematical-semantics-to-engine-gen1-evolution.zh-CN.md)
+- [数学语义到 Engine Gen-1 的编译说明](docs/architecture/mathematical-semantics-to-engine-gen1-compilation.zh-CN.md)
 - [5 分钟入门](docs/getting-started-5min.md)
 - [API 快速合同](docs/api-quick-contract-v1.0.md)
 - [REST 示例](docs/rest-examples-v1.0.md)

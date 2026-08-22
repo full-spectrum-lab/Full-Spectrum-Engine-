@@ -1,5 +1,9 @@
 # Full Spectrum Engine
 
+- Created at: 2026-07-08 17:56
+- Last updated at: 2026-08-23 05:12
+- Time zone: Beijing time (UTC+8)
+
 [English](README.md) · [简体中文](README.zh-CN.md)
 
 [![Full Spectrum system map](https://github.com/full-spectrum-lab/full-spectrum-commons/blob/main/diagrams/product-views/full-spectrum-system-master-map-en-v01.png?raw=1)](https://github.com/full-spectrum-lab/full-spectrum-commons/blob/main/docs/start-from-your-question.md)
@@ -199,6 +203,11 @@ Local API docs:
 ---
 
 ## Recommended reading order
+
+Research architecture notes (Chinese, non-normative):
+
+- [Mathematical semantics to Engine Gen-1: evolution map](docs/architecture/mathematical-semantics-to-engine-gen1-evolution.zh-CN.md)
+- [Mathematical semantics to Engine Gen-1: compilation note](docs/architecture/mathematical-semantics-to-engine-gen1-compilation.zh-CN.md)
 
 1. [API quick contract](docs/api-quick-contract-v1.0.md)
 2. [5-minute quick start](docs/getting-started-5min.md)
