@@ -1,16 +1,20 @@
 # Full Spectrum Engine
 
 - 创建时间：2026-07-16 17:35
-- 最后更新时间：2026-08-23 05:05
+- 最后更新时间：2026-08-23 05:12
 - 时区：北京时间（UTC+8）
 
-[![全频谱三层入口与三大核心组件](https://github.com/full-spectrum-lab/full-spectrum-commons/blob/main/diagrams/architecture/three-entry-three-core-components-zh-v10.png?raw=1)](https://github.com/full-spectrum-lab/full-spectrum-commons/blob/main/docs/three-entry-three-core-components.md)
+[![全频谱体系总图](https://github.com/full-spectrum-lab/full-spectrum-commons/blob/main/diagrams/product-views/full-spectrum-system-master-map-zh-v01.png?raw=1)](https://github.com/full-spectrum-lab/full-spectrum-commons/blob/main/docs/start-from-your-question.zh-CN.md)
+
+[从你的问题开始](https://github.com/full-spectrum-lab/full-spectrum-commons/blob/main/docs/start-from-your-question.zh-CN.md) · [四条可独立使用的工程轨道](https://github.com/full-spectrum-lab/full-spectrum-commons/blob/main/docs/four-independent-engineering-tracks.md)
 
 **Engine 在体系中的位置：** Protocol 定义主体与治理契约，Engine 生成确定性分析和证据，Observer 将结果连接到本地观察、回放与人工复核。Engine 不替企业执行最终业务或生产动作。
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
 > 用于可复现 AI 检查、风险可见性、审计追踪和可解释仿真的本地优先治理运行时。
+
+**产品边界：**Engine 可独立使用，执行确定性、可复算的治理判断；它不是 Agent Runtime、任务规划器、工作流调度器、工具执行器或 LLM 编排器。最终业务行动不由 Engine 执行。
 
 [![CI](https://github.com/full-spectrum-lab/full-spectrum-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/full-spectrum-lab/full-spectrum-engine/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/License-Mulan%20PSL%20v2%20%2F%20Apache%202.0-blue)](LICENSE)

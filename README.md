@@ -1,14 +1,16 @@
 # Full Spectrum Engine
 
 - Created at: 2026-07-08 17:56
-- Last updated at: 2026-08-23 05:05
+- Last updated at: 2026-08-23 05:12
 - Time zone: Beijing time (UTC+8)
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
-[![Three entries and three core components](https://github.com/full-spectrum-lab/full-spectrum-commons/blob/main/diagrams/architecture/three-entry-three-core-components-zh-v10.png?raw=1)](https://github.com/full-spectrum-lab/full-spectrum-commons/blob/main/docs/three-entry-three-core-components.md)
+[![Full Spectrum system map](https://github.com/full-spectrum-lab/full-spectrum-commons/blob/main/diagrams/product-views/full-spectrum-system-master-map-en-v01.png?raw=1)](https://github.com/full-spectrum-lab/full-spectrum-commons/blob/main/docs/start-from-your-question.md)
 
 > Local-first governance runtime for reproducible AI inspection, risk visibility, audit trace, and explainable simulation.
+
+**Identity boundary:** Engine performs deterministic, reproducible governance evaluation. It is independently usable and is **not** an agent runtime, planner, workflow scheduler, tool executor or LLM orchestrator. Final business action remains outside Engine.
 
 [![License](https://img.shields.io/badge/License-Mulan%20PSL%20v2%20%2F%20Apache%202.0-blue)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10+-green)](https://www.python.org/)
@@ -72,8 +74,13 @@ Release evidence: 285 pytest cases plus 3 subtests, v1.5 black box 13/13, v1.4 r
 
 If you want the fastest possible overview before reading code, start here:
 
+[![Protocol, Engine and Observer boundary](https://github.com/full-spectrum-lab/full-spectrum-commons/blob/main/diagrams/product-views/protocol-engine-observer-boundary-en-v01.png?raw=1)](https://github.com/full-spectrum-lab/full-spectrum-commons/blob/main/docs/visual-index.md)
+
+The diagram explains ecosystem relationships; it does not make Engine depend on Observer. Engine remains independently runnable, and its release table above is the delivery truth.
+
 - [From Ethical Appeal to Engineering Compilation](https://github.com/full-spectrum-lab/full-spectrum-commons/blob/main/diagrams/public-intro/from-ethical-appeal-to-engineering-compilation.png)
-- [Three Entry Paths and Three Core Components](https://github.com/full-spectrum-lab/full-spectrum-commons/blob/main/docs/three-entry-three-core-components.md)
+- [Start from Your Question](https://github.com/full-spectrum-lab/full-spectrum-commons/blob/main/docs/start-from-your-question.md)
+- [Four Independent Engineering Tracks](https://github.com/full-spectrum-lab/full-spectrum-commons/blob/main/docs/four-independent-engineering-tracks.md)
 - [Why AI Needs a Relationship Protocol](https://github.com/full-spectrum-lab/full-spectrum-commons/blob/main/diagrams/protocol-system/why-ai-needs-relationship-protocol.png)
 - [Four-Layer Architecture](https://github.com/full-spectrum-lab/full-spectrum-commons/blob/main/diagrams/architecture/four-layer-architecture-v01.png)
 - [Visual Index](https://github.com/full-spectrum-lab/full-spectrum-commons/blob/main/docs/visual-index.md)
