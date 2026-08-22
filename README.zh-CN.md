@@ -68,6 +68,8 @@ python -m src.governance_chain validate out/governance_chain
 
 ## 推荐阅读
 
+- [从数学语义到 Engine Gen-1：演进导航图](docs/architecture/mathematical-semantics-to-engine-gen1-evolution.zh-CN.md)
+- [数学语义到 Engine Gen-1 的编译说明](docs/architecture/mathematical-semantics-to-engine-gen1-compilation.zh-CN.md)
 - [5 分钟入门](docs/getting-started-5min.md)
 - [API 快速合同](docs/api-quick-contract-v1.0.md)
 - [REST 示例](docs/rest-examples-v1.0.md)

@@ -193,6 +193,11 @@ Local API docs:
 
 ## Recommended reading order
 
+Research architecture notes (Chinese, non-normative):
+
+- [Mathematical semantics to Engine Gen-1: evolution map](docs/architecture/mathematical-semantics-to-engine-gen1-evolution.zh-CN.md)
+- [Mathematical semantics to Engine Gen-1: compilation note](docs/architecture/mathematical-semantics-to-engine-gen1-compilation.zh-CN.md)
+
 1. [API quick contract](docs/api-quick-contract-v1.0.md)
 2. [5-minute quick start](docs/getting-started-5min.md)
 3. [Local-first engine note](docs/local-first-engine.md)
