@@ -1,7 +1,7 @@
 # Full Spectrum Engine
 
 - 创建时间：2026-07-16 17:35
-- 最后更新时间：2026-08-23 05:12
+- 最后更新时间：2026-08-24 11:07
 - 时区：北京时间（UTC+8）
 
 [![全频谱体系总图](https://github.com/full-spectrum-lab/full-spectrum-commons/blob/main/diagrams/product-views/full-spectrum-system-master-map-zh-v01.png?raw=1)](https://github.com/full-spectrum-lab/full-spectrum-commons/blob/main/docs/start-from-your-question.zh-CN.md)
@@ -73,6 +73,14 @@ python -m src.governance_chain validate out/governance_chain
 ```
 
 生成物与协议仓库提交的 ecommerce 样例保持字节级可复现，并通过 vendored Schema 校验。完整说明见 [examples/governance_chain/README.md](examples/governance_chain/README.md)。
+
+## 来源与证据边界
+
+Full Spectrum 的问题意识逐步形成于现实人生、长期人机对话、公共写作，以及后来的概念研究和工程实践。这段历史可以解释 Engine 为什么重视显式状态、可复现、独立复核，以及解释与已验证行为之间的分离。
+
+来源只提供背景，不构成实现证据。叙事材料、AI 自述、历史公式和规划记录都不能覆盖本仓库固定代码、Schema、测试、Tag 与 Release 所证明的边界。
+
+- [全频谱来源与证据边界](https://github.com/full-spectrum-lab/full-spectrum-commons/blob/main/docs/public-writing-and-origins.zh-CN.md) · [English](https://github.com/full-spectrum-lab/full-spectrum-commons/blob/main/docs/public-writing-and-origins.md)
 
 ## 推荐阅读
 
