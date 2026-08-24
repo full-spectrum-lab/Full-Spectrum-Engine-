@@ -1,7 +1,7 @@
 # Full Spectrum Engine
 
 - Created at: 2026-07-08 17:56
-- Last updated at: 2026-08-23 05:12
+- Last updated at: 2026-08-24 11:07
 - Time zone: Beijing time (UTC+8)
 
 [English](README.md) · [简体中文](README.zh-CN.md)
@@ -85,6 +85,18 @@ The diagram explains ecosystem relationships; it does not make Engine depend on 
 - [Four-Layer Architecture](https://github.com/full-spectrum-lab/full-spectrum-commons/blob/main/diagrams/architecture/four-layer-architecture-v01.png)
 - [Visual Index](https://github.com/full-spectrum-lab/full-spectrum-commons/blob/main/docs/visual-index.md)
 - [Synthetic industrial tightening-evidence case](https://github.com/full-spectrum-lab/full-spectrum-enterprise-governance/tree/main/cases/industrial-tightening-evidence-gap)
+
+---
+
+## Origins and evidence boundary
+
+Full Spectrum's questions were shaped by lived experience, long-form human-AI dialogue, public writing, and later conceptual and engineering work. That history helps explain Engine's emphasis on explicit states, reproducibility, independent review, and separation between interpretation and verified behavior.
+
+The origin is context, not implementation evidence. Narrative material, AI self-description, historical formulas, and planning records do not override this repository's fixed code, schemas, tests, Tags, or Releases.
+
+- [Full Spectrum Origins and Evidence Boundaries](https://github.com/full-spectrum-lab/full-spectrum-commons/blob/main/docs/public-writing-and-origins.md) · [中文](https://github.com/full-spectrum-lab/full-spectrum-commons/blob/main/docs/public-writing-and-origins.zh-CN.md)
+- [Mathematical semantics to Engine Gen-1: evolution map](docs/architecture/mathematical-semantics-to-engine-gen1-evolution.zh-CN.md)
+- [Mathematical semantics to Engine Gen-1: compilation note](docs/architecture/mathematical-semantics-to-engine-gen1-compilation.zh-CN.md)
 
 ---
 
