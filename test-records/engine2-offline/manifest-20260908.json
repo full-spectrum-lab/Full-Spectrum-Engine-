@@ -1,0 +1,48 @@
+{
+  "manifest_id": "ENGINE2-OFFLINE-EVIDENCE-20260908",
+  "created_at": "2026-09-08T21:48:00+08:00",
+  "publication_state": "LOCAL_UNCOMMITTED",
+  "engine_base_commit": "88493007d4e00344c70a70ed0e5a5d652dec86f5",
+  "implementation_parent_commit": "af2fc47e614cdd2da54d4aed0ff349034ea488dc",
+  "protocol_commit": "0e074c4caac8a5ef91e824c8831fdd042c893b59",
+  "fixture_version": "0.3.0-rc",
+  "fixture_set_digest": "72D1B9335AECF2E98BDDC0A1929088E75D1CB008C937D8F9498AF58074C2A1DB",
+  "fixture_file_sha256": "15A61840B37BABAFE0692F20BF06E3B81A255428D0E4FB6CBB41B3ABC8FF2C84",
+  "fixture_runtime_result": {
+    "path": "test-records/engine2-offline/fixture-run-20260908.json",
+    "sha256": "7BD3C5145010D6D6139A7FE5F9AE7D6D7AAC1A6CEAC0FDD9900DA3180A3A3814",
+    "result": "11/11 PASS",
+    "scope": "ENGINE2_LOCAL_OFFLINE_RUNTIME"
+  },
+  "tests": {
+    "engine2_offline_and_persistence": "12/12 PASS",
+    "full_engine_regression": "297/297 PASS"
+  },
+  "files": {
+    "pyproject.toml": "64343D60572DD3FE75FF56213B026A3F8EFD0C285694C790433440AE492CE463",
+    "src/engine2/__init__.py": "AB04022AF16F03EE43ED7FD3DB1D62BEACF30628C18388A51A2CEA830EECB32A",
+    "src/engine2/canonical.py": "9A2D14BFF07F736855CB7EC6E411D4173C59949BA5C820F0CF533CBB3241CD9A",
+    "src/engine2/engine.py": "6FA2515388707B5F4CB88F8E22EB7FE200A1CD93776E70612859F5AC3E15C896",
+    "src/engine2/fixture_runner.py": "C40D8CE33FA3246CF7451FCB4696003AE8644C3DCE35F36FF629A73AD987D3D9",
+    "src/engine2/messages.py": "942251CB65D8FC70448A991E03D12740FE8A68FFA7A96540956F755F2E7E4BD6",
+    "src/engine2/ports.py": "FF1C339A6A4E98FF9F8C84402A0B1EDEBAF014F4B9367EE230F794226F1048B2",
+    "src/engine2/stores.py": "76120B3D8528C18DFDB733C032B6D119064E8FE680E2C67BC6B032A76E48F88F",
+    "tests/test_engine2_offline.py": "C9B05DFCDF735225F9BA20808DFF7A2BA0B99EE6BEA157092876C07DD89C48F8",
+    "tests/test_engine2_persistence_fixture.py": "E2DD65446B26FB37579FBFC9FD4FA49E272B161DC40D22D97746CB915A1A5BED"
+  },
+  "boundaries": {
+    "observer_adapter": "NOT_IMPLEMENTED",
+    "knowledge_governance_adapter": "NOT_IMPLEMENTED",
+    "cross_repo_e2e": "NOT_CONFIRMED",
+    "real_network_implementation": "NOT_IMPLEMENTED",
+    "real_network_authorization": "NOT_AUTHORIZED",
+    "production_ready": false
+  },
+  "limitations": [
+    "The runner executes Protocol fixture semantics inside the Engine repository only.",
+    "SQLite evidence persistence is local and has not been independently reverified.",
+    "No Observer or Knowledge Governance runtime is invoked.",
+    "No network or real credential is used.",
+    "File hashes must be recomputed after any source edit."
+  ]
+}

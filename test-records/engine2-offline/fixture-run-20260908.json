@@ -1,0 +1,22 @@
+{
+  "as_of": "2026-09-08T21:48:00+08:00",
+  "cases": [
+    {"id": "offline_success", "purpose": "normal_offline_path", "status": "PASS"},
+    {"id": "unknown_preserved", "purpose": "preserve_unknown", "status": "PASS"},
+    {"id": "hard_gate_preserved", "purpose": "preserve_hard_gate", "status": "PASS"},
+    {"id": "invalid_descriptor", "purpose": "reject_invalid_descriptor", "status": "PASS"},
+    {"id": "digest_mismatch", "purpose": "reject_digest_mismatch", "status": "PASS"},
+    {"id": "credential_expired", "purpose": "reject_expired_credential", "status": "PASS"},
+    {"id": "credential_revoked", "purpose": "reject_revoked_credential", "status": "PASS"},
+    {"id": "replay_tamper", "purpose": "reject_tampered_replay", "status": "PASS"},
+    {"id": "duplicate_request_idempotent", "purpose": "enforce_idempotency", "status": "PASS"},
+    {"id": "observer_mutation_rejected", "purpose": "observer_must_not_rewrite_engine_result", "status": "PASS"},
+    {"id": "audit_failure_fail_closed", "purpose": "fail_closed_when_audit_persistence_fails", "status": "PASS"}
+  ],
+  "cross_repo_e2e": "NOT_CONFIRMED",
+  "fixture_spec_sha256": "72D1B9335AECF2E98BDDC0A1929088E75D1CB008C937D8F9498AF58074C2A1DB",
+  "fixture_version": "0.3.0-rc",
+  "passed": 11,
+  "scope": "ENGINE2_LOCAL_OFFLINE_RUNTIME",
+  "total": 11
+}

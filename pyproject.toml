@@ -32,6 +32,9 @@ api = [
     "pytest>=8.0.0",
     "httpx>=0.25.0",
 ]
+engine2-fixture = [
+    "PyYAML>=6.0",
+]
 
 [project.urls]
 Homepage = "https://github.com/full-spectrum-lab/full-spectrum-engine"
