@@ -1,5 +1,6 @@
 """Engine 2 offline SPI defined by the frozen contract."""
 
+from .adapters import LocalKnowledgeGovernanceAuditAdapter, LocalObserverProjectionAdapter
 from .engine import OfflineEngine, ProtocolError
 from .messages import (
     AuditEvent,
@@ -19,6 +20,8 @@ __all__ = [
     "ErrorResponse",
     "InMemoryAuditStore",
     "InMemoryReplayStore",
+    "LocalKnowledgeGovernanceAuditAdapter",
+    "LocalObserverProjectionAdapter",
     "OfflineEngine",
     "ProtocolError",
     "ReplayRequest",
