@@ -1,0 +1,30 @@
+{
+  "document_id": "FDE-TRIAL-001-ENGINE-EVIDENCE-MANIFEST-20260911",
+  "recorded_at": "2026-09-11T03:30:29+08:00",
+  "publication_state": "LOCAL_UNCOMMITTED",
+  "qpp_task_commit": "580a9e08e2c9fd524972b0b07bee149932f91fd0",
+  "contract_baseline_commit": "e08822cce605f14958c30f736dd0b0be3719de32",
+  "engine_base_commit": "0df9018a0a49b701a4076e82f28134ad6b8b4a21",
+  "engine_implementation_commit": "UNAVAILABLE_UNCOMMITTED",
+  "hash_algorithm": "SHA-256",
+  "hash_scope": "WORKTREE_FILE_BYTES",
+  "files": {
+    "src/engine2/fde_trial_001.py": "055A7DDA929C6CA055F2E0C988BE46CFD4E5DAB1CFCD7297FE9F7D5B8AAE116A",
+    "src/engine2/__init__.py": "9895AA951161033FB1120E8AA44407CA54E6CE5A5BB887A2D20BC3E6D4442A2B",
+    "tests/test_engine2_fde_trial_001.py": "5331B90F46F1DA29B2A76D087B13E20A290ECDA094BDE6C603C5577F104C7354",
+    "test-records/engine2-fde-trial-001/run-20260911.json": "30A2B9A725154A35F4ABEF3730D682EBCB6FD421BC4B7ABD8260D3C3A250E48F"
+  },
+  "verification": {
+    "python": "3.12.8",
+    "fde_trial_001_tests": "9/9 PASS",
+    "engine2_tests": "25/25 PASS",
+    "full_engine_regression": "310/310 PASS",
+    "git_diff_check": "PASS_WITH_LINE_ENDING_NOTICE"
+  },
+  "limitations": [
+    "No implementation commit exists until separately authorized commit",
+    "No four-repository composite CI was run",
+    "No compatibility status was promoted",
+    "No real network or real refund action was used"
+  ]
+}

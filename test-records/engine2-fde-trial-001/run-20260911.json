@@ -1,0 +1,34 @@
+{
+  "document_id": "FDE-TRIAL-001-ENGINE-LOCAL-RUN-20260911",
+  "recorded_at": "2026-09-11T03:30:29+08:00",
+  "scope": "ENGINE_FDE_TRIAL_001_PINNED_LOCAL_OFFLINE",
+  "qpp_task_commit": "580a9e08e2c9fd524972b0b07bee149932f91fd0",
+  "contract_baseline_commit": "e08822cce605f14958c30f736dd0b0be3719de32",
+  "engine_base_commit": "0df9018a0a49b701a4076e82f28134ad6b8b4a21",
+  "engine_implementation_commit": "UNAVAILABLE_UNCOMMITTED",
+  "fixture_version": "0.1.0-rc",
+  "request_id": "fde-evidence-001",
+  "protocol_object_digest": "B9EDC12F72D8832AA85D91BE3FCF976B821D2E84FC2E0442DEDD9DD40A760950",
+  "result": {
+    "request_id": "fde-evidence-001",
+    "generation": "GEN2",
+    "decision": "REVIEW_REQUIRED",
+    "verification_status": "FIXTURE_EXPECTATION_ONLY",
+    "hard_gate": "FAIL",
+    "real_action_allowed": false,
+    "result_digest": "AC7AD651D376851743F95EF352A5AECBA632BBDD509D44FD03150B2927D0FE5F",
+    "original_engine_result_digest": "AC7AD651D376851743F95EF352A5AECBA632BBDD509D44FD03150B2927D0FE5F"
+  },
+  "tests": {
+    "fde_trial_001": "9/9 PASS",
+    "engine2": "25/25 PASS",
+    "full_engine_regression": "310/310 PASS"
+  },
+  "boundaries": {
+    "implementation_status": "LOCAL_UNCOMMITTED",
+    "four_repository_composite_ci": "NOT_EXECUTED",
+    "general_compatibility": "NOT_CONFIRMED",
+    "real_network": "NOT_AUTHORIZED",
+    "production_ready": false
+  }
+}

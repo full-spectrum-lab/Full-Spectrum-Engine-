@@ -2,6 +2,7 @@
 
 from .adapters import LocalKnowledgeGovernanceAuditAdapter, LocalObserverProjectionAdapter
 from .engine import OfflineEngine, ProtocolError
+from .fde_trial_001 import FDEDecision, FDETrial001OfflineAdapter, FDETrial001Result
 from .messages import (
     AuditEvent,
     EngineRetrievalRequest,
@@ -18,6 +19,9 @@ __all__ = [
     "EngineRetrievalRequest",
     "EngineRetrievalResult",
     "ErrorResponse",
+    "FDEDecision",
+    "FDETrial001OfflineAdapter",
+    "FDETrial001Result",
     "InMemoryAuditStore",
     "InMemoryReplayStore",
     "LocalKnowledgeGovernanceAuditAdapter",
