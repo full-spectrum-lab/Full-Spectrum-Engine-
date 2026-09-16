@@ -1,7 +1,7 @@
 # Full Spectrum Engine
 
 - Created at: 2026-07-08 17:56
-- Last updated at: 2026-08-24 11:07
+- Last updated at: 2026-09-16 21:20
 - Time zone: Beijing time (UTC+8)
 
 [English](README.md) · [简体中文](README.zh-CN.md)
@@ -274,13 +274,17 @@ This repository is not yet suitable for:
 
 ## Test status
 
-Current local baseline:
+Test counts are release-scoped and must not be mixed:
 
-```text
-141 passed, 1 warning
-```
+| Scope | Recorded result | Meaning |
+| --- | --- | --- |
+| `v1.5.0` enterprise-pilot candidate | 285 pytest cases + 3 subtests | Current preview-release engineering suite |
+| `v1.5.0` black box | 13/13 | Preview-package behavior gate |
+| `v1.4.0` regression black box | 9/9 | Stable-line regression gate run with the v1.5 evidence set |
+| Red-line verification | 9/9 | Protected-boundary gate |
+| `v1.0.0` historical baseline | 141 passed, 1 warning | Historical v1.0 release evidence only; not the current main/preview count |
 
-The remaining warning comes from FastAPI / Starlette dependency behavior and is not currently treated as a blocker for the `v1.0.0` local-first contract release.
+These results are evidence for their named release scopes. They do not establish production readiness, general compatibility or real-network operation.
 
 ---
 
