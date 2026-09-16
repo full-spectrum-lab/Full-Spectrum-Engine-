@@ -1,10 +1,21 @@
 # Full Spectrum Engine
 
 - Created at: 2026-07-08 17:56
-- Last updated at: 2026-09-16 21:20
+- Last updated at: 2026-09-16 22:05
 - Time zone: Beijing time (UTC+8)
 
 [English](README.md) · [简体中文](README.zh-CN.md)
+
+## Public status header
+
+| Field | Value |
+|---|---|
+| `ROLE` | Deterministic, reproducible governance evaluation |
+| `STATUS` | `v1.4.0` stable · `v1.5.0` enterprise-pilot candidate pre-release |
+| `CURRENT_CAPABILITY` | Local CLI/API, structured governance outputs, replay/audit and release-scoped tests |
+| `NOT_CLAIMED` | Agent runtime, planner, tool executor, general compatibility or production-complete governance |
+| `PRODUCTION_READY` | `NO` |
+| `START_HERE` | [Five-minute guide](./docs/getting-started-5min.md) · [Public Architecture Map](https://github.com/full-spectrum-lab/full-spectrum-commons/blob/main/docs/public-architecture-map.md) |
 
 [![Full Spectrum system map](https://github.com/full-spectrum-lab/full-spectrum-commons/blob/main/diagrams/product-views/full-spectrum-system-master-map-en-v01.png?raw=1)](https://github.com/full-spectrum-lab/full-spectrum-commons/blob/main/docs/start-from-your-question.md)
 

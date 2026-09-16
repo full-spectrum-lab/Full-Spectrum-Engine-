@@ -1,7 +1,7 @@
 # Full Spectrum Engine
 
 - 创建时间：2026-07-16 17:35
-- 最后更新时间：2026-08-24 11:07
+- 最后更新时间：2026-09-16 22:05
 - 时区：北京时间（UTC+8）
 
 [![全频谱体系总图](https://github.com/full-spectrum-lab/full-spectrum-commons/blob/main/diagrams/product-views/full-spectrum-system-master-map-zh-v01.png?raw=1)](https://github.com/full-spectrum-lab/full-spectrum-commons/blob/main/docs/start-from-your-question.zh-CN.md)
@@ -11,6 +11,17 @@
 **Engine 在体系中的位置：** Protocol 定义主体与治理契约，Engine 生成确定性分析和证据，Observer 将结果连接到本地观察、回放与人工复核。Engine 不替企业执行最终业务或生产动作。
 
 [English](README.md) · [简体中文](README.zh-CN.md)
+
+## 公共状态头
+
+| 字段 | 当前值 |
+|---|---|
+| `ROLE` | 确定性、可复算的治理判断 |
+| `STATUS` | `v1.4.0` 稳定版 · `v1.5.0` 企业试点候选预发布 |
+| `CURRENT_CAPABILITY` | 本地 CLI/API、结构化治理输出、Replay/Audit 和版本范围化测试 |
+| `NOT_CLAIMED` | Agent Runtime、Planner、工具执行器、一般兼容或生产完整治理 |
+| `PRODUCTION_READY` | `NO` |
+| `START_HERE` | [五分钟入门](./docs/getting-started-5min.md) · [公共架构图](https://github.com/full-spectrum-lab/full-spectrum-commons/blob/main/docs/public-architecture-map.zh-CN.md) |
 
 > 用于可复现 AI 检查、风险可见性、审计追踪和可解释仿真的本地优先治理运行时。
 
